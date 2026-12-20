@@ -1,0 +1,565 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/page"
+    android:fillViewport="true"
+    android:clipToPadding="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/reports_heading"
+                    android:textAppearance="@style/TextAppearance.AwasUM.PageTitle"
+                    android:accessibilityHeading="true" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/reports_heading_subtitle"
+                    android:textAppearance="@style/TextAppearance.AwasUM.Body"
+                    android:layout_marginTop="5dp" />
+
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_marginStart="12dp"
+                android:background="@drawable/bg_violet_tile"
+                android:src="@drawable/ic_edit"
+                android:padding="12dp"
+                app:tint="@color/violet"
+                android:importantForAccessibility="no"
+                android:contentDescription="@null" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="16dp"
+            android:layout_marginTop="15dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_reports"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:background="@drawable/bg_violet_tile"
+                    android:padding="10dp"
+                    app:tint="@color/violet" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/new_report_title"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Section" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/new_report_desc"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Body"
+                        android:layout_marginTop="3dp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/report_category_label"
+                android:textAppearance="@style/TextAppearance.AwasUM.Title"
+                android:layout_marginTop="16dp" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                android:id="@+id/categoryField"
+                android:layout_marginTop="6dp"
+                android:hint="@string/report_category_hint"
+                app:startIconDrawable="@drawable/ic_warning"
+                app:startIconTint="@color/violet"
+                app:boxCornerRadiusTopStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusBottomEnd="12dp">
+
+                <AutoCompleteTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/reportCategory"
+                    android:inputType="none"
+                    android:dropDownHeight="wrap_content"
+                    android:importantForAutofill="no" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/report_location_label"
+                android:textAppearance="@style/TextAppearance.AwasUM.Title"
+                android:layout_marginTop="14dp" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:id="@+id/locationField"
+                android:layout_marginTop="6dp"
+                android:hint="@string/report_location_hint"
+                app:startIconDrawable="@drawable/ic_location"
+                app:startIconTint="@color/violet"
+                app:boxCornerRadiusTopStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusBottomEnd="12dp">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/reportLocation"
+                    android:inputType="textCapWords"
+                    android:maxLines="1"
+                    android:importantForAutofill="no" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/report_description_label"
+                android:textAppearance="@style/TextAppearance.AwasUM.Title"
+                android:layout_marginTop="14dp"
+                android:drawableStart="@drawable/ic_edit"
+                android:drawableTint="@color/violet"
+                android:drawablePadding="7dp" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:id="@+id/descriptionField"
+                android:layout_marginTop="6dp"
+                android:hint="@string/report_description_hint"
+                app:boxCornerRadiusTopStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusBottomEnd="12dp">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/reportDescription"
+                    android:inputType="textCapSentences|textMultiLine"
+                    android:gravity="top|start"
+                    android:minLines="4"
+                    android:maxLines="7"
+                    android:importantForAutofill="no" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical">
+
+                <com.google.android.material.button.MaterialButton
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/suggestCategoryButton"
+                    android:text="@string/suggest_category"
+                    style="@style/Widget.AwasUM.TintedButton"
+                    android:layout_marginTop="0dp"
+                    app:icon="@drawable/ic_info"
+                    app:iconSize="20dp"
+                    app:iconGravity="textStart"
+                    app:backgroundTint="@color/violet_soft"
+                    android:textColor="@color/violet"
+                    app:iconTint="@color/violet" />
+
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/suggestion_note"
+                android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                android:layout_marginTop="5dp"
+                android:id="@+id/categorySuggestion" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/line"
+                android:layout_marginTop="16dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/report_photo_title"
+                android:textAppearance="@style/TextAppearance.AwasUM.Title"
+                android:layout_marginTop="14dp"
+                android:drawableStart="@drawable/ic_camera"
+                android:drawableTint="@color/violet"
+                android:drawablePadding="7dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_violet_tile"
+                android:padding="12dp"
+                android:layout_marginTop="8dp"
+                android:gravity="center">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="128dp"
+                    android:id="@+id/reportPhoto"
+                    android:scaleType="centerCrop"
+                    android:visibility="gone"
+                    android:contentDescription="@string/report_photo_preview" />
+
+                <ImageView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:src="@drawable/ic_camera"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:padding="10dp"
+                    app:tint="@color/violet" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/report_photo_empty"
+                    android:textAppearance="@style/TextAppearance.AwasUM.Body"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center"
+                    android:id="@+id/photoNote" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="4dp"
+                android:gravity="center_vertical">
+
+                <com.google.android.material.button.MaterialButton
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/choosePhotoButton"
+                    android:text="@string/choose_photo"
+                    style="@style/Widget.AwasUM.OutlineButton"
+                    android:layout_marginTop="0dp"
+                    app:icon="@drawable/ic_camera"
+                    app:iconSize="20dp"
+                    app:iconGravity="textStart"
+                    android:layout_weight="1" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/removePhotoButton"
+                    android:text="@string/remove_photo"
+                    style="@style/Widget.AwasUM.OutlineButton"
+                    android:layout_marginTop="0dp"
+                    android:visibility="gone"
+                    android:layout_marginStart="8dp" />
+
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/reviewReportButton"
+                android:text="@string/review_report"
+                style="@style/Widget.AwasUM.PrimaryButton"
+                android:layout_marginTop="14dp"
+                app:icon="@drawable/ic_arrow"
+                app:iconSize="20dp"
+                app:iconGravity="textStart" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/report_submission_notice"
+                android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                android:layout_marginTop="6dp" />
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/report_history_heading"
+            android:textAppearance="@style/TextAppearance.AwasUM.Section"
+            android:layout_marginTop="20dp"
+            android:accessibilityHeading="true"
+            android:drawableStart="@drawable/ic_history"
+            android:drawableTint="@color/blue"
+            android:drawablePadding="7dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="16dp"
+            android:layout_marginTop="10dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/report_history_empty"
+                android:textAppearance="@style/TextAppearance.AwasUM.Title" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/report_history_desc"
+                android:textAppearance="@style/TextAppearance.AwasUM.Body"
+                android:layout_marginTop="6dp" />
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/report_lifecycle_title"
+            android:textAppearance="@style/TextAppearance.AwasUM.Section"
+            android:layout_marginTop="20dp"
+            android:accessibilityHeading="true"
+            android:drawableStart="@drawable/ic_check"
+            android:drawableTint="@color/teal"
+            android:drawablePadding="7dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="14dp"
+            android:layout_marginTop="10dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="0dp"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:src="@drawable/ic_history"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:background="@drawable/bg_blue_tile"
+                    android:padding="10dp"
+                    app:tint="@color/blue" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_weight="1"
+                    android:layout_marginStart="10dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/status_new"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Title"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/status_new_desc"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                        android:layout_marginTop="2dp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="10dp"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:src="@drawable/ic_history"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:background="@drawable/bg_gold_tile"
+                    android:padding="10dp"
+                    app:tint="@color/gold_dark" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_weight="1"
+                    android:layout_marginStart="10dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/status_pending"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Title"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/status_pending_desc"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                        android:layout_marginTop="2dp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="10dp"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:src="@drawable/ic_check"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:background="@drawable/bg_green_tile"
+                    android:padding="10dp"
+                    app:tint="@color/green" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_weight="1"
+                    android:layout_marginStart="10dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/status_verified"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Title"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/status_verified_desc"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                        android:layout_marginTop="2dp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="10dp"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:src="@drawable/ic_check"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:background="@drawable/bg_blue_tile"
+                    android:padding="10dp"
+                    app:tint="@color/blue" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_weight="1"
+                    android:layout_marginStart="10dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/status_resolved"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Title"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/status_resolved_desc"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                        android:layout_marginTop="2dp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>

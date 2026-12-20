@@ -1,0 +1,545 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/page"
+    android:fillViewport="true"
+    android:clipToPadding="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/safety_heading"
+                    android:textAppearance="@style/TextAppearance.AwasUM.PageTitle"
+                    android:accessibilityHeading="true" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/safety_heading_subtitle"
+                    android:textAppearance="@style/TextAppearance.AwasUM.Body"
+                    android:layout_marginTop="5dp" />
+
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_marginStart="12dp"
+                android:background="@drawable/bg_teal_tile"
+                android:src="@drawable/ic_safety"
+                android:padding="12dp"
+                app:tint="@color/teal"
+                android:importantForAccessibility="no"
+                android:contentDescription="@null" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_hero"
+            android:padding="18dp"
+            android:layout_marginTop="15dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:src="@drawable/ic_phone"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:background="@drawable/bg_danger_tile"
+                    android:padding="10dp"
+                    app:tint="@color/danger" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/safety_emergency_title"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Title"
+                        android:textColor="@color/white" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/safety_emergency_number"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Metric"
+                        android:layout_marginTop="5dp"
+                        android:textColor="@color/white"
+                        android:textSize="25sp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/safety_emergency_desc"
+                android:textAppearance="@style/TextAppearance.AwasUM.Body"
+                android:layout_marginTop="10dp"
+                android:textColor="@color/hero_muted" />
+
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/securityDialButton"
+                android:text="@string/security_dial"
+                style="@style/Widget.AwasUM.PrimaryButton"
+                android:layout_marginTop="12dp"
+                app:icon="@drawable/ic_phone"
+                app:iconSize="20dp"
+                app:iconGravity="textStart"
+                app:backgroundTint="@color/emergency_button"
+                android:textColor="@color/emergency_ink"
+                app:iconTint="@color/emergency_ink" />
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/safety_guides_title"
+            android:textAppearance="@style/TextAppearance.AwasUM.Section"
+            android:layout_marginTop="20dp"
+            android:accessibilityHeading="true"
+            android:drawableStart="@drawable/ic_book"
+            android:drawableTint="@color/teal"
+            android:drawablePadding="7dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="13dp"
+            android:layout_marginTop="8dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_water"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:background="@drawable/bg_teal_tile"
+                    android:padding="10dp"
+                    app:tint="@color/teal" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/guide_flood_title"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Title" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/guide_flood_desc"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Body"
+                        android:layout_marginTop="4dp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/guideFloodButton"
+                android:text="@string/guide_read_flood"
+                style="@style/Widget.AwasUM.TintedButton"
+                android:layout_marginTop="7dp"
+                app:icon="@drawable/ic_arrow"
+                app:iconSize="20dp"
+                app:iconGravity="textStart"
+                app:backgroundTint="@color/teal_soft"
+                android:textColor="@color/teal"
+                app:iconTint="@color/teal" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="13dp"
+            android:layout_marginTop="8dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_rain"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:background="@drawable/bg_blue_tile"
+                    android:padding="10dp"
+                    app:tint="@color/blue" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/guide_rain_title"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Title" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/guide_rain_desc"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Body"
+                        android:layout_marginTop="4dp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/guideRainButton"
+                android:text="@string/guide_read_rain"
+                style="@style/Widget.AwasUM.TintedButton"
+                android:layout_marginTop="7dp"
+                app:icon="@drawable/ic_arrow"
+                app:iconSize="20dp"
+                app:iconGravity="textStart"
+                app:backgroundTint="@color/blue_soft"
+                android:textColor="@color/blue"
+                app:iconTint="@color/blue" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="13dp"
+            android:layout_marginTop="8dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_air"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:background="@drawable/bg_violet_tile"
+                    android:padding="10dp"
+                    app:tint="@color/violet" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/guide_haze_title"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Title" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/guide_haze_desc"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Body"
+                        android:layout_marginTop="4dp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/guideHazeButton"
+                android:text="@string/guide_read_haze"
+                style="@style/Widget.AwasUM.TintedButton"
+                android:layout_marginTop="7dp"
+                app:icon="@drawable/ic_arrow"
+                app:iconSize="20dp"
+                app:iconGravity="textStart"
+                app:backgroundTint="@color/violet_soft"
+                android:textColor="@color/violet"
+                app:iconTint="@color/violet" />
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/emergency_contacts_title"
+            android:textAppearance="@style/TextAppearance.AwasUM.Section"
+            android:layout_marginTop="20dp"
+            android:accessibilityHeading="true"
+            android:drawableStart="@drawable/ic_phone"
+            android:drawableTint="@color/danger"
+            android:drawablePadding="7dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="14dp"
+            android:layout_marginTop="10dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="0dp"
+                android:gravity="center_vertical">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_weight="1">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/contact_security24"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Title" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/contact_security24_number"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Body"
+                        android:layout_marginTop="3dp" />
+
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/dialSecurity24"
+                    android:text="@string/dial_security24"
+                    style="@style/Widget.AwasUM.OutlineButton"
+                    android:layout_marginTop="0dp"
+                    app:icon="@drawable/ic_phone"
+                    app:iconSize="20dp"
+                    app:iconGravity="textStart"
+                    android:textSize="12sp" />
+
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/line"
+                android:layout_marginTop="10dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="10dp"
+                android:gravity="center_vertical">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_weight="1">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/contact_clinic"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Title" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/contact_clinic_number"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Body"
+                        android:layout_marginTop="3dp" />
+
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/dialClinic"
+                    android:text="@string/dial_clinic"
+                    style="@style/Widget.AwasUM.OutlineButton"
+                    android:layout_marginTop="0dp"
+                    app:icon="@drawable/ic_phone"
+                    app:iconSize="20dp"
+                    app:iconGravity="textStart"
+                    android:textSize="12sp" />
+
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/line"
+                android:layout_marginTop="10dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="10dp"
+                android:gravity="center_vertical">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_weight="1">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/contact_national"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Title" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/contact_national_number"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Body"
+                        android:layout_marginTop="3dp" />
+
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/dialNational"
+                    android:text="@string/dial_national"
+                    style="@style/Widget.AwasUM.OutlineButton"
+                    android:layout_marginTop="0dp"
+                    app:icon="@drawable/ic_phone"
+                    app:iconSize="20dp"
+                    app:iconGravity="textStart"
+                    android:textSize="12sp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/safety_announcements"
+            android:textAppearance="@style/TextAppearance.AwasUM.Section"
+            android:layout_marginTop="20dp"
+            android:accessibilityHeading="true"
+            android:drawableStart="@drawable/ic_alerts"
+            android:drawableTint="@color/gold_dark"
+            android:drawablePadding="7dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="16dp"
+            android:layout_marginTop="10dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/safety_announcement_status"
+                android:textAppearance="@style/TextAppearance.AwasUM.Title" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/safety_assembly_desc"
+                android:textAppearance="@style/TextAppearance.AwasUM.Body"
+                android:layout_marginTop="6dp" />
+
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/aboutButton"
+            android:text="@string/safety_about"
+            style="@style/Widget.AwasUM.OutlineButton"
+            android:layout_marginTop="14dp"
+            app:icon="@drawable/ic_info"
+            app:iconSize="20dp"
+            app:iconGravity="textStart" />
+
+    </LinearLayout>
+
+</ScrollView>

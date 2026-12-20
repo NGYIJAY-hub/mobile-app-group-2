@@ -1,0 +1,65 @@
+<resources>
+    <style name="TextAppearance.AwasUM.PageTitle" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.025</item>
+        <item name="android:textSize">25sp</item>
+    </style>
+    <style name="TextAppearance.AwasUM.Section" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.012</item>
+        <item name="android:textSize">17sp</item>
+    </style>
+    <style name="TextAppearance.AwasUM.Title" parent="TextAppearance.Material3.TitleSmall">
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+    <style name="TextAppearance.AwasUM.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">@color/muted</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineSpacingExtra">2dp</item>
+    </style>
+    <style name="TextAppearance.AwasUM.Caption" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textColor">@color/muted</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+    <style name="TextAppearance.AwasUM.Metric" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.025</item>
+        <item name="android:textSize">24sp</item>
+    </style>
+    <style name="TextAppearance.AwasUM.ToolbarTitle" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">21sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+    <style name="TextAppearance.AwasUM.ToolbarSubtitle" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textColor">@color/hero_muted</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+    <style name="Widget.AwasUM.PrimaryButton" parent="Widget.Material3.Button">
+        <item name="cornerRadius">12dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+    <style name="Widget.AwasUM.OutlineButton" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="cornerRadius">12dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="strokeColor">@color/line</item>
+    </style>
+    <style name="Widget.AwasUM.TintedButton" parent="Widget.Material3.Button.TonalButton">
+        <item name="cornerRadius">12dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="backgroundTint">@color/blue_soft</item>
+        <item name="android:textColor">@color/blue</item>
+        <item name="iconTint">@color/blue</item>
+    </style>
+</resources>

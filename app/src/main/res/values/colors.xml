@@ -1,5 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFF</color>
+    <color name="navy">#182F70</color>
+    <color name="navy_deep">#14285D</color>
+    <color name="blue">#244E99</color>
+    <color name="gold">#D7AA3D</color>
+    <color name="gold_dark">#805A0B</color>
+    <color name="page">#F2F6FB</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="ink">#172A52</color>
+    <color name="muted">#586981</color>
+    <color name="line">#DDE5F1</color>
+    <color name="blue_soft">#E7F0FF</color>
+    <color name="gold_soft">#FFF4D5</color>
+    <color name="hero_muted">#DAE4FF</color>
+    <color name="danger">#A23A39</color>
+    <color name="danger_soft">#FBE9E7</color>
+    <color name="green">#346A58</color>
+    <color name="green_soft">#E4F3EC</color>
+    <color name="map_background">#E9EFF6</color>
+    <color name="river_warning">#B85E06</color>
+    <color name="teal">#176E79</color>
+    <color name="teal_soft">#E3F5F5</color>
+    <color name="violet">#654E9A</color>
+    <color name="violet_soft">#F0EBFA</color>
+    <color name="orange_soft">#FFF0E0</color>
+    <color name="hero_blue">#2757A0</color>
+    <color name="hero_orb">#3BFFFFFF</color>
+    <color name="emergency_button">#FFE2DE</color>
+    <color name="emergency_ink">#842E31</color>
 </resources>

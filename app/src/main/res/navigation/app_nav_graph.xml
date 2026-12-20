@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/app_nav_graph"
+    app:startDestination="@id/dashboardFragment">
+
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="com.example.umdisasteralert.dashboard.DashboardFragment"
+        android:label="@string/nav_dashboard"
+        tools:layout="@layout/fragment_dashboard" />
+    <fragment
+        android:id="@+id/alertsFragment"
+        android:name="com.example.umdisasteralert.alerts.AlertsFragment"
+        android:label="@string/nav_alerts"
+        tools:layout="@layout/fragment_alerts" />
+    <fragment
+        android:id="@+id/mapFragment"
+        android:name="com.example.umdisasteralert.map.MapFragment"
+        android:label="@string/nav_map"
+        tools:layout="@layout/fragment_map">
+        <argument android:name="monitoringStation" app:argType="string" android:defaultValue="" />
+    </fragment>
+    <fragment
+        android:id="@+id/reportFragment"
+        android:name="com.example.umdisasteralert.reports.ReportFragment"
+        android:label="@string/nav_reports"
+        tools:layout="@layout/fragment_reports">
+        <argument
+            android:name="initialLocation"
+            app:argType="string"
+            android:defaultValue="" />
+    </fragment>
+    <fragment
+        android:id="@+id/safetyFragment"
+        android:name="com.example.umdisasteralert.safety.SafetyFragment"
+        android:label="@string/nav_safety"
+        tools:layout="@layout/fragment_safety" />
+    <fragment
+        android:id="@+id/adminFragment"
+        android:name="com.example.umdisasteralert.admin.AdminFragment"
+        android:label="@string/nav_admin"
+        tools:layout="@layout/fragment_admin" />
+
+</navigation>

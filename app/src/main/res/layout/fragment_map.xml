@@ -1,0 +1,600 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:id="@+id/campusMapScroll"
+    android:fillViewport="true"
+    android:background="@color/page"
+    android:clipToPadding="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/map_heading"
+                    android:textAppearance="@style/TextAppearance.AwasUM.PageTitle"
+                    android:accessibilityHeading="true" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/map_heading_subtitle"
+                    android:textAppearance="@style/TextAppearance.AwasUM.Body"
+                    android:layout_marginTop="4dp" />
+
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_marginStart="12dp"
+                android:background="@drawable/bg_teal_tile"
+                android:src="@drawable/ic_map"
+                android:padding="12dp"
+                app:tint="@color/teal"
+                android:importantForAccessibility="no"
+                android:contentDescription="@null" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="7dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:id="@+id/mapCampusCenter"
+                android:text="@string/map_center_campus"
+                style="@style/Widget.AwasUM.OutlineButton"
+                app:icon="@drawable/ic_location"
+                app:iconSize="18dp"
+                app:iconGravity="textStart"
+                android:layout_weight="1"
+                android:layout_marginEnd="7dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:id="@+id/mapRiverCenter"
+                android:text="@string/map_center_rivers"
+                style="@style/Widget.AwasUM.OutlineButton"
+                app:icon="@drawable/ic_water"
+                app:iconSize="18dp"
+                app:iconGravity="textStart"
+                android:layout_weight="1" />
+
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="310dp"
+            android:layout_marginTop="5dp"
+            android:background="@drawable/bg_map"
+            android:clipToOutline="true">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:id="@+id/nativeMapContainer" />
+
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/map_loading"
+                android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                android:id="@+id/mapLoadStatus"
+                android:layout_gravity="center"
+                android:padding="10dp"
+                android:gravity="center"
+                android:background="@drawable/bg_card" />
+
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/map_osm_attribution"
+                android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                android:id="@+id/mapAttribution"
+                android:textColor="@color/blue"
+                android:gravity="start"
+                android:layout_weight="1"
+                android:paddingTop="5dp"
+                android:paddingBottom="4dp"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:id="@+id/mapZoomOut"
+                android:text="−"
+                android:contentDescription="@string/map_zoom_out"
+                style="@style/Widget.AwasUM.TintedButton"
+                android:layout_marginStart="5dp"
+                android:textColor="@color/ink"
+                android:minWidth="0dp"
+                android:padding="0dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:id="@+id/mapZoomIn"
+                android:text="+"
+                android:contentDescription="@string/map_zoom_in"
+                style="@style/Widget.AwasUM.TintedButton"
+                android:layout_marginStart="5dp"
+                android:textColor="@color/ink"
+                android:minWidth="0dp"
+                android:padding="0dp" />
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/map_live_note"
+            android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+            android:layout_marginTop="2dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/map_filter_label"
+            android:textAppearance="@style/TextAppearance.AwasUM.Title"
+            android:layout_marginTop="12dp"
+            android:drawableStart="@drawable/ic_sliders"
+            android:drawableTint="@color/blue"
+            android:drawablePadding="7dp" />
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:scrollbars="none">
+
+            <com.google.android.material.chip.ChipGroup
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/mapFilterGroup"
+                app:singleSelection="true"
+                app:selectionRequired="true"
+                app:singleLine="true"
+                app:checkedChip="@id/filterAll"
+                app:chipSpacingHorizontal="6dp">
+
+                <com.google.android.material.chip.Chip
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:id="@+id/filterAll"
+                    android:text="@string/filter_all"
+                    android:checkable="true"
+                    android:checked="true" />
+
+                <com.google.android.material.chip.Chip
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:id="@+id/filterFlood"
+                    android:text="@string/filter_flood"
+                    android:checkable="true"
+                    android:checked="false" />
+
+                <com.google.android.material.chip.Chip
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:id="@+id/filterDrain"
+                    android:text="@string/filter_drain"
+                    android:checkable="true"
+                    android:checked="false" />
+
+                <com.google.android.material.chip.Chip
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:id="@+id/filterOther"
+                    android:text="@string/filter_other"
+                    android:checkable="true"
+                    android:checked="false" />
+
+            </com.google.android.material.chip.ChipGroup>
+
+        </HorizontalScrollView>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/map_select_zone"
+            android:textAppearance="@style/TextAppearance.AwasUM.Title"
+            android:layout_marginTop="10dp"
+            android:drawableStart="@drawable/ic_location"
+            android:drawableTint="@color/blue"
+            android:drawablePadding="7dp" />
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/zoneMainGate"
+                    android:text="@string/zone_maingate"
+                    style="@style/Widget.AwasUM.OutlineButton"
+                    app:icon="@drawable/ic_location"
+                    app:iconSize="18dp"
+                    app:iconGravity="textStart"
+                    android:layout_marginEnd="5dp"
+                    android:textSize="12sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/zoneDtc"
+                    android:text="@string/zone_dtc"
+                    style="@style/Widget.AwasUM.OutlineButton"
+                    app:icon="@drawable/ic_location"
+                    app:iconSize="18dp"
+                    app:iconGravity="textStart"
+                    android:layout_marginEnd="5dp"
+                    android:textSize="12sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/zoneLaw"
+                    android:text="@string/zone_law"
+                    style="@style/Widget.AwasUM.OutlineButton"
+                    app:icon="@drawable/ic_location"
+                    app:iconSize="18dp"
+                    app:iconGravity="textStart"
+                    android:layout_marginEnd="5dp"
+                    android:textSize="12sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/zoneKk3"
+                    android:text="@string/zone_kk3"
+                    style="@style/Widget.AwasUM.OutlineButton"
+                    app:icon="@drawable/ic_location"
+                    app:iconSize="18dp"
+                    app:iconGravity="textStart"
+                    android:layout_marginEnd="5dp"
+                    android:textSize="12sp" />
+
+            </LinearLayout>
+
+        </HorizontalScrollView>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/map_select_gauge"
+            android:textAppearance="@style/TextAppearance.AwasUM.Title"
+            android:layout_marginTop="10dp"
+            android:drawableStart="@drawable/ic_waves"
+            android:drawableTint="@color/teal"
+            android:drawablePadding="7dp" />
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:id="@+id/mapGaugeChoices" />
+
+        </HorizontalScrollView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="14dp"
+            android:layout_marginTop="10dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_location"
+                    app:tint="@color/blue"
+                    android:padding="9dp"
+                    android:background="@drawable/bg_blue_tile"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_weight="1"
+                    android:layout_marginStart="10dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/map_selected_zone"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Title"
+                        android:id="@+id/selectedZone" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/map_selected_filter"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                        android:id="@+id/selectedHazards"
+                        android:layout_marginTop="4dp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/map_data_unavailable"
+                android:textAppearance="@style/TextAppearance.AwasUM.Title"
+                android:id="@+id/mapSelectionStatus"
+                android:layout_marginTop="10dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/map_zone_details"
+                android:textAppearance="@style/TextAppearance.AwasUM.Body"
+                android:id="@+id/mapSelectionDetails"
+                android:layout_marginTop="5dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/mapReportButton"
+                android:text="@string/map_report"
+                style="@style/Widget.AwasUM.OutlineButton"
+                app:icon="@drawable/ic_plus"
+                app:iconSize="18dp"
+                app:iconGravity="textStart"
+                android:layout_marginTop="9dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/mapStationSource"
+                android:text="@string/gauge_source_graph"
+                style="@style/Widget.AwasUM.OutlineButton"
+                app:icon="@drawable/ic_arrow"
+                app:iconSize="18dp"
+                app:iconGravity="textStart"
+                android:visibility="gone" />
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/map_legend_title"
+            android:textAppearance="@style/TextAppearance.AwasUM.Section"
+            android:layout_marginTop="15dp"
+            android:drawableStart="@drawable/ic_info"
+            android:drawableTint="@color/blue"
+            android:drawablePadding="7dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="14dp"
+            android:layout_marginTop="10dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="4dp">
+
+                <View
+                    android:layout_width="11dp"
+                    android:layout_height="11dp"
+                    android:background="@color/blue" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/map_legend_campus"
+                    android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                    android:layout_marginStart="8dp" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="4dp">
+
+                <View
+                    android:layout_width="11dp"
+                    android:layout_height="11dp"
+                    android:background="@color/blue" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/map_legend_rain"
+                    android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                    android:layout_marginStart="8dp" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="4dp">
+
+                <View
+                    android:layout_width="11dp"
+                    android:layout_height="11dp"
+                    android:background="@color/green" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/map_legend_normal"
+                    android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                    android:layout_marginStart="8dp" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="4dp">
+
+                <View
+                    android:layout_width="11dp"
+                    android:layout_height="11dp"
+                    android:background="@color/gold_dark" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/map_legend_alert"
+                    android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                    android:layout_marginStart="8dp" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="4dp">
+
+                <View
+                    android:layout_width="11dp"
+                    android:layout_height="11dp"
+                    android:background="@color/river_warning" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/map_legend_warning"
+                    android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                    android:layout_marginStart="8dp" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="4dp">
+
+                <View
+                    android:layout_width="11dp"
+                    android:layout_height="11dp"
+                    android:background="@color/danger" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/map_legend_danger"
+                    android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                    android:layout_marginStart="8dp" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="4dp">
+
+                <View
+                    android:layout_width="11dp"
+                    android:layout_height="11dp"
+                    android:background="@color/muted" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/map_legend_unknown"
+                    android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                    android:layout_marginStart="8dp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/map_verified_pending"
+            android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+            android:layout_marginTop="8dp" />
+
+    </LinearLayout>
+
+</ScrollView>

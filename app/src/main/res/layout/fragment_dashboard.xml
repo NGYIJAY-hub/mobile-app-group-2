@@ -1,0 +1,847 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/page"
+    android:fillViewport="true"
+    android:clipToPadding="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_weight="1">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/dashboard_heading"
+                    android:textAppearance="@style/TextAppearance.AwasUM.PageTitle"
+                    android:accessibilityHeading="true" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/dashboard_heading_subtitle"
+                    android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                    android:layout_marginTop="3dp" />
+
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/dashboardRefresh"
+                android:text="@string/refresh_data"
+                style="@style/Widget.AwasUM.TintedButton"
+                app:icon="@drawable/ic_refresh"
+                app:iconSize="18dp"
+                app:iconGravity="textStart"
+                android:layout_marginTop="0dp"
+                android:textSize="12sp"
+                android:layout_marginStart="6dp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_hero"
+            android:padding="16dp"
+            android:layout_marginTop="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_weight="1">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/current_weather_label"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                        android:textColor="@color/hero_muted" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/dashboard_temperature_placeholder"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Metric"
+                        android:id="@+id/dashboardTemperature"
+                        android:textColor="@color/white"
+                        android:textSize="39sp"
+                        android:layout_marginTop="3dp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/dashboard_weather_waiting"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Title"
+                        android:id="@+id/dashboardCondition"
+                        android:textColor="@color/white"
+                        android:layout_marginTop="1dp" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="end|center_horizontal"
+                    android:layout_marginStart="9dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/dashboard_model_badge"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                        android:id="@+id/dashboardDataBadge"
+                        android:background="@drawable/bg_pill"
+                        android:textColor="@color/gold_dark"
+                        android:paddingStart="9dp"
+                        android:paddingEnd="9dp"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="4dp" />
+
+                    <ImageView
+                        android:layout_width="76dp"
+                        android:layout_height="76dp"
+                        android:src="@drawable/weather_cloud"
+                        android:padding="9dp"
+                        android:background="@drawable/bg_weather_orb"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:id="@+id/dashboardWeatherIcon"
+                        android:layout_marginTop="5dp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/dashboard_weather_details_placeholder"
+                android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                android:id="@+id/dashboardWeatherDetails"
+                android:textColor="@color/hero_muted"
+                android:layout_marginTop="8dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/dashboard_weather_time_placeholder"
+                android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                android:id="@+id/dashboardWeatherTime"
+                android:textColor="@color/hero_muted"
+                android:layout_marginTop="3dp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#496095"
+                android:layout_marginTop="11dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="11dp"
+                android:gravity="center_vertical">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_weight="1">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/dashboard_risk_label"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Title"
+                        android:textColor="@color/white"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/dashboard_risk_desc"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                        android:textColor="@color/hero_muted"
+                        android:layout_marginTop="2dp" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/dashboard_risk_value"
+                    android:textAppearance="@style/TextAppearance.AwasUM.Title"
+                    android:id="@+id/dashboardRisk"
+                    android:background="@drawable/bg_status_pill"
+                    android:textColor="@color/green"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:layout_marginStart="8dp" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="9dp"
+                android:gravity="center_vertical">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_weight="1"
+                    android:id="@+id/riskLow"
+                    android:padding="4dp"
+                    android:layout_marginEnd="4dp">
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="4dp"
+                        android:background="#7CC8AB" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/risk_low"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                        android:textColor="@color/hero_muted"
+                        android:textSize="11sp"
+                        android:gravity="center"
+                        android:layout_marginTop="4dp" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_weight="1"
+                    android:id="@+id/riskModerate"
+                    android:padding="4dp"
+                    android:layout_marginEnd="4dp">
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="4dp"
+                        android:background="#E3C76E" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/risk_moderate"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                        android:textColor="@color/hero_muted"
+                        android:textSize="11sp"
+                        android:gravity="center"
+                        android:layout_marginTop="4dp" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_weight="1"
+                    android:id="@+id/riskHigh"
+                    android:padding="4dp"
+                    android:layout_marginEnd="4dp">
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="4dp"
+                        android:background="#E9A063" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/risk_high"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                        android:textColor="@color/hero_muted"
+                        android:textSize="11sp"
+                        android:gravity="center"
+                        android:layout_marginTop="4dp" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_weight="1"
+                    android:id="@+id/riskCritical"
+                    android:padding="4dp"
+                    android:layout_marginEnd="0dp">
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="4dp"
+                        android:background="#E79A9C" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/risk_critical"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                        android:textColor="@color/hero_muted"
+                        android:textSize="11sp"
+                        android:gravity="center"
+                        android:layout_marginTop="4dp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/dashboard_risk_detail_placeholder"
+                android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                android:id="@+id/dashboardRiskDetail"
+                android:textColor="@color/hero_muted"
+                android:layout_marginTop="6dp" />
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/dashboard_conditions"
+            android:textAppearance="@style/TextAppearance.AwasUM.Section"
+            android:layout_marginTop="16dp"
+            android:accessibilityHeading="true"
+            android:drawableStart="@drawable/ic_dashboard"
+            android:drawableTint="@color/blue"
+            android:drawablePadding="7dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="top"
+            android:layout_marginTop="8dp"
+            android:baselineAligned="false">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_weight="1"
+                android:minHeight="142dp"
+                android:background="@drawable/bg_card"
+                android:padding="13dp"
+                android:backgroundTint="@color/blue_soft">
+
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:src="@drawable/ic_rain"
+                    android:background="@drawable/bg_blue_tile"
+                    android:padding="8dp"
+                    app:tint="@color/blue"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:backgroundTint="@color/surface" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/rainfall_metric_label"
+                    android:textAppearance="@style/TextAppearance.AwasUM.Title"
+                    android:textSize="14sp"
+                    android:layout_marginTop="7dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/rainfall_metric_value"
+                    android:textAppearance="@style/TextAppearance.AwasUM.Metric"
+                    android:id="@+id/dashboardRainfall"
+                    android:layout_marginTop="4dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/rainfall_metric_unit"
+                    android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                    android:id="@+id/dashboardRainfallTime"
+                    android:layout_marginTop="3dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/dashboard_rainfall_source"
+                    android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                    android:id="@+id/dashboardRainfallStatus"
+                    android:layout_marginTop="2dp" />
+
+            </LinearLayout>
+
+            <View
+                android:layout_width="10dp"
+                android:layout_height="1dp" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_weight="1"
+                android:minHeight="142dp"
+                android:background="@drawable/bg_card"
+                android:padding="13dp"
+                android:backgroundTint="@color/violet_soft">
+
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:src="@drawable/ic_air"
+                    android:background="@drawable/bg_violet_tile"
+                    android:padding="8dp"
+                    app:tint="@color/violet"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:backgroundTint="@color/surface" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/air_metric_label"
+                    android:textAppearance="@style/TextAppearance.AwasUM.Title"
+                    android:textSize="14sp"
+                    android:layout_marginTop="7dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/air_metric_value"
+                    android:textAppearance="@style/TextAppearance.AwasUM.Metric"
+                    android:id="@+id/dashboardAqi"
+                    android:layout_marginTop="4dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/air_metric_unit"
+                    android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                    android:id="@+id/dashboardAirCategory"
+                    android:layout_marginTop="3dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/dashboard_air_time_placeholder"
+                    android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                    android:id="@+id/dashboardAirTime"
+                    android:layout_marginTop="2dp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="12dp"
+            android:layout_marginTop="8dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_weight="1">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/pm25_label"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                        android:drawableStart="@drawable/ic_particles"
+                        android:drawableTint="@color/violet"
+                        android:drawablePadding="7dp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/pm_empty"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Title"
+                        android:id="@+id/dashboardPm25"
+                        android:layout_marginTop="3dp" />
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="36dp"
+                    android:background="@color/line"
+                    android:layout_marginStart="6dp"
+                    android:layout_marginEnd="12dp" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_weight="1">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/pm10_label"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                        android:drawableStart="@drawable/ic_particles"
+                        android:drawableTint="@color/violet"
+                        android:drawablePadding="7dp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/pm_empty"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Title"
+                        android:id="@+id/dashboardPm10"
+                        android:layout_marginTop="3dp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/dashboard_air_source"
+                android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                android:layout_marginTop="8dp" />
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/river_section"
+            android:textAppearance="@style/TextAppearance.AwasUM.Section"
+            android:layout_marginTop="16dp"
+            android:accessibilityHeading="true"
+            android:drawableStart="@drawable/ic_waves"
+            android:drawableTint="@color/teal"
+            android:drawablePadding="7dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="14dp"
+            android:layout_marginTop="8dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/flood_metric_label"
+                android:textAppearance="@style/TextAppearance.AwasUM.Title" />
+
+            <TextView
+                android:id="@+id/dashboardRiverSummary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/flood_metric_value"
+                android:textAppearance="@style/TextAppearance.AwasUM.Body"
+                android:layout_marginTop="5dp"
+                android:background="@drawable/bg_teal_tile"
+                android:textColor="@color/teal"
+                android:padding="10dp" />
+
+            <LinearLayout
+                android:id="@+id/dashboardRiverRows"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="6dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/river_source"
+                android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                android:layout_marginTop="6dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/river_data_note"
+                android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                android:layout_marginTop="4dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/dashboardRiverMap"
+                style="@style/Widget.AwasUM.TintedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="9dp"
+                android:text="@string/river_gauge_map"
+                app:icon="@drawable/ic_map"
+                app:iconGravity="textStart"
+                app:iconSize="18dp"
+                app:backgroundTint="@color/teal_soft"
+                android:textColor="@color/teal"
+                app:iconTint="@color/teal" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/dashboard_forecast"
+            android:textAppearance="@style/TextAppearance.AwasUM.Section"
+            android:layout_marginTop="16dp"
+            android:accessibilityHeading="true"
+            android:drawableStart="@drawable/ic_history"
+            android:drawableTint="@color/blue"
+            android:drawablePadding="7dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="12dp"
+            android:layout_marginTop="8dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/dashboard_forecast_hint"
+                android:textAppearance="@style/TextAppearance.AwasUM.Caption" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/forecast_pending"
+                android:textAppearance="@style/TextAppearance.AwasUM.Body"
+                android:id="@+id/dashboardForecastEmpty"
+                android:layout_marginTop="8dp" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:scrollbars="none"
+                android:id="@+id/dashboardForecastScroll"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="top"
+                    android:id="@+id/dashboardForecastRow" />
+
+            </HorizontalScrollView>
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/dashboard_warning_section"
+            android:textAppearance="@style/TextAppearance.AwasUM.Section"
+            android:layout_marginTop="16dp"
+            android:accessibilityHeading="true"
+            android:drawableStart="@drawable/ic_alerts"
+            android:drawableTint="@color/gold_dark"
+            android:drawablePadding="7dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="14dp"
+            android:layout_marginTop="8dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:src="@drawable/ic_alerts"
+                    android:background="@drawable/bg_gold_tile"
+                    android:padding="8dp"
+                    app:tint="@color/gold_dark"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_weight="1"
+                    android:layout_marginStart="10dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/weather_metric_label"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Title" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/weather_metric_value"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Body"
+                        android:id="@+id/dashboardWarningStatus"
+                        android:layout_marginTop="3dp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/dashboard_warning_details_placeholder"
+                android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                android:id="@+id/dashboardWarningDetails"
+                android:layout_marginTop="7dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/dashboardAlertsButton"
+                android:text="@string/dashboard_alert_link"
+                style="@style/Widget.AwasUM.OutlineButton"
+                app:icon="@drawable/ic_alerts"
+                app:iconSize="18dp"
+                app:iconGravity="textStart"
+                android:layout_marginTop="7dp" />
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/dashboard_actions"
+            android:textAppearance="@style/TextAppearance.AwasUM.Section"
+            android:layout_marginTop="16dp"
+            android:accessibilityHeading="true"
+            android:drawableStart="@drawable/ic_plus"
+            android:drawableTint="@color/blue"
+            android:drawablePadding="7dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="5dp"
+            android:gravity="center_vertical">
+
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:id="@+id/dashboardReportButton"
+                android:text="@string/dashboard_report"
+                style="@style/Widget.AwasUM.PrimaryButton"
+                app:icon="@drawable/ic_plus"
+                app:iconSize="18dp"
+                app:iconGravity="textStart"
+                android:layout_marginTop="0dp"
+                android:layout_weight="1" />
+
+            <View
+                android:layout_width="8dp"
+                android:layout_height="1dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:id="@+id/dashboardMapButton"
+                android:text="@string/dashboard_map"
+                style="@style/Widget.AwasUM.TintedButton"
+                app:icon="@drawable/ic_map"
+                app:iconSize="18dp"
+                app:iconGravity="textStart"
+                android:layout_marginTop="0dp"
+                android:layout_weight="1" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="14dp"
+            android:layout_marginTop="12dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/data_sources_label"
+                android:textAppearance="@style/TextAppearance.AwasUM.Title"
+                android:drawableStart="@drawable/ic_info"
+                android:drawableTint="@color/blue"
+                android:drawablePadding="7dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/data_sources_desc"
+                android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                android:layout_marginTop="6dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/dashboard_update_none"
+                android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                android:id="@+id/dashboardLastFetch"
+                android:layout_marginTop="6dp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>

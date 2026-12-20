@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="page">#10182A</color>
+    <color name="surface">#1B2840</color>
+    <color name="ink">#EDF3FF</color>
+    <color name="muted">#BCC9DF</color>
+    <color name="line">#354665</color>
+    <color name="blue_soft">#253A63</color>
+    <color name="gold_soft">#4B3D1E</color>
+    <color name="gold_dark">#FFE2A1</color>
+    <color name="danger">#FFB9B1</color>
+    <color name="danger_soft">#4A2528</color>
+    <color name="green">#B1E4D0</color>
+    <color name="green_soft">#24493E</color>
+    <color name="map_background">#E9EFF6</color>
+    <color name="blue">#A9C4FF</color>
+    <color name="river_warning">#FFC27B</color>
+    <color name="teal">#9ADDE0</color>
+    <color name="teal_soft">#214348</color>
+    <color name="violet">#D8C9FF</color>
+    <color name="violet_soft">#3B3253</color>
+    <color name="orange_soft">#4E3525</color>
+</resources>

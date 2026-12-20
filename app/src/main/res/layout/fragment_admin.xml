@@ -1,0 +1,556 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/page"
+    android:fillViewport="true"
+    android:clipToPadding="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/admin_heading"
+                    android:textAppearance="@style/TextAppearance.AwasUM.PageTitle"
+                    android:accessibilityHeading="true" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/admin_heading_subtitle"
+                    android:textAppearance="@style/TextAppearance.AwasUM.Body"
+                    android:layout_marginTop="5dp" />
+
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_marginStart="12dp"
+                android:background="@drawable/bg_blue_tile"
+                android:src="@drawable/ic_lock"
+                android:padding="12dp"
+                app:tint="@color/blue"
+                android:importantForAccessibility="no"
+                android:contentDescription="@null" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_hero"
+            android:padding="18dp"
+            android:layout_marginTop="15dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:src="@drawable/ic_lock"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:background="@drawable/bg_gold_tile"
+                    android:padding="10dp"
+                    app:tint="@color/gold_dark" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/admin_workspace"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Title"
+                        android:textColor="@color/white" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/admin_locked"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Metric"
+                        android:layout_marginTop="4dp"
+                        android:textColor="@color/white"
+                        android:textSize="23sp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/admin_lock_desc"
+                android:textAppearance="@style/TextAppearance.AwasUM.Body"
+                android:layout_marginTop="10dp"
+                android:textColor="@color/hero_muted" />
+
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/adminAccessButton"
+                android:text="@string/admin_access_details"
+                style="@style/Widget.AwasUM.PrimaryButton"
+                android:layout_marginTop="12dp"
+                app:icon="@drawable/ic_lock"
+                app:iconSize="20dp"
+                app:iconGravity="textStart"
+                app:backgroundTint="@color/gold"
+                android:textColor="@color/navy_deep"
+                app:iconTint="@color/navy_deep" />
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/admin_overview"
+            android:textAppearance="@style/TextAppearance.AwasUM.Section"
+            android:layout_marginTop="20dp"
+            android:accessibilityHeading="true"
+            android:drawableStart="@drawable/ic_dashboard"
+            android:drawableTint="@color/blue"
+            android:drawablePadding="7dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_weight="1"
+                android:padding="13dp"
+                android:background="@drawable/bg_card"
+                android:backgroundTint="@color/gold_soft">
+
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:src="@drawable/ic_history"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:background="@drawable/bg_gold_tile"
+                    android:padding="10dp"
+                    app:tint="@color/gold_dark"
+                    android:backgroundTint="@color/surface" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/pending_admin_metric_label"
+                    android:textAppearance="@style/TextAppearance.AwasUM.Title"
+                    android:layout_marginTop="9dp"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/pending_admin_metric_value"
+                    android:textAppearance="@style/TextAppearance.AwasUM.Metric"
+                    android:layout_marginTop="4dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/pending_admin_metric_unit"
+                    android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                    android:layout_marginTop="3dp" />
+
+            </LinearLayout>
+
+            <View
+                android:layout_width="10dp"
+                android:layout_height="1dp" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_weight="1"
+                android:padding="13dp"
+                android:background="@drawable/bg_card"
+                android:backgroundTint="@color/green_soft">
+
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:src="@drawable/ic_check"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:background="@drawable/bg_green_tile"
+                    android:padding="10dp"
+                    app:tint="@color/green"
+                    android:backgroundTint="@color/surface" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/verified_admin_metric_label"
+                    android:textAppearance="@style/TextAppearance.AwasUM.Title"
+                    android:layout_marginTop="9dp"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/verified_admin_metric_value"
+                    android:textAppearance="@style/TextAppearance.AwasUM.Metric"
+                    android:layout_marginTop="4dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/verified_admin_metric_unit"
+                    android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                    android:layout_marginTop="3dp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_weight="1"
+                android:padding="13dp"
+                android:background="@drawable/bg_card"
+                android:backgroundTint="@color/blue_soft">
+
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:src="@drawable/ic_reports"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:background="@drawable/bg_blue_tile"
+                    android:padding="10dp"
+                    app:tint="@color/blue"
+                    android:backgroundTint="@color/surface" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/new_admin_metric_label"
+                    android:textAppearance="@style/TextAppearance.AwasUM.Title"
+                    android:layout_marginTop="9dp"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/new_admin_metric_value"
+                    android:textAppearance="@style/TextAppearance.AwasUM.Metric"
+                    android:layout_marginTop="4dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/new_admin_metric_unit"
+                    android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                    android:layout_marginTop="3dp" />
+
+            </LinearLayout>
+
+            <View
+                android:layout_width="10dp"
+                android:layout_height="1dp" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_weight="1"
+                android:padding="13dp"
+                android:background="@drawable/bg_card"
+                android:backgroundTint="@color/teal_soft">
+
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:src="@drawable/ic_safety"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:background="@drawable/bg_blue_tile"
+                    android:padding="10dp"
+                    app:tint="@color/teal"
+                    android:backgroundTint="@color/surface" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/resolved_admin_metric_label"
+                    android:textAppearance="@style/TextAppearance.AwasUM.Title"
+                    android:layout_marginTop="9dp"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/resolved_admin_metric_value"
+                    android:textAppearance="@style/TextAppearance.AwasUM.Metric"
+                    android:layout_marginTop="4dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/resolved_admin_metric_unit"
+                    android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                    android:layout_marginTop="3dp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/admin_queue"
+            android:textAppearance="@style/TextAppearance.AwasUM.Section"
+            android:layout_marginTop="20dp"
+            android:accessibilityHeading="true"
+            android:drawableStart="@drawable/ic_reports"
+            android:drawableTint="@color/violet"
+            android:drawablePadding="7dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="16dp"
+            android:layout_marginTop="10dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/admin_queue_empty"
+                android:textAppearance="@style/TextAppearance.AwasUM.Title" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/admin_queue_desc"
+                android:textAppearance="@style/TextAppearance.AwasUM.Body"
+                android:layout_marginTop="6dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="4dp"
+                android:gravity="center_vertical">
+
+                <com.google.android.material.button.MaterialButton
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/adminVerify"
+                    android:text="@string/admin_verify"
+                    style="@style/Widget.AwasUM.PrimaryButton"
+                    android:layout_marginTop="0dp"
+                    app:icon="@drawable/ic_check"
+                    app:iconSize="20dp"
+                    app:iconGravity="textStart"
+                    android:layout_weight="1"
+                    android:enabled="false" />
+
+                <View
+                    android:layout_width="8dp"
+                    android:layout_height="1dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/adminReject"
+                    android:text="@string/admin_reject"
+                    style="@style/Widget.AwasUM.OutlineButton"
+                    android:layout_marginTop="0dp"
+                    android:layout_weight="1"
+                    android:enabled="false" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/admin_content"
+            android:textAppearance="@style/TextAppearance.AwasUM.Section"
+            android:layout_marginTop="20dp"
+            android:accessibilityHeading="true"
+            android:drawableStart="@drawable/ic_book"
+            android:drawableTint="@color/teal"
+            android:drawablePadding="7dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="16dp"
+            android:layout_marginTop="10dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_alerts"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:background="@drawable/bg_gold_tile"
+                    android:padding="10dp"
+                    app:tint="@color/gold_dark" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/admin_announcement_title"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Title" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/admin_announcement_desc"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Body"
+                        android:layout_marginTop="4dp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/adminAnnouncement"
+                android:text="@string/admin_announcement"
+                style="@style/Widget.AwasUM.OutlineButton"
+                android:layout_marginTop="9dp"
+                app:icon="@drawable/ic_edit"
+                app:iconSize="20dp"
+                app:iconGravity="textStart"
+                android:enabled="false" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="16dp"
+            android:layout_marginTop="8dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_book"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:background="@drawable/bg_blue_tile"
+                    android:padding="10dp"
+                    app:tint="@color/blue" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/admin_safety_title"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Title" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/admin_safety_desc"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Body"
+                        android:layout_marginTop="4dp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/adminSafetyContent"
+                android:text="@string/admin_safety"
+                style="@style/Widget.AwasUM.OutlineButton"
+                android:layout_marginTop="9dp"
+                app:icon="@drawable/ic_edit"
+                app:iconSize="20dp"
+                app:iconGravity="textStart"
+                android:enabled="false" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>
