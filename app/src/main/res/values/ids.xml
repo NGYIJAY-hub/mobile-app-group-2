@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="zoneMainGate" type="id" />
+    <item name="zoneDtc" type="id" />
+    <item name="zoneLaw" type="id" />
+    <item name="zoneKk3" type="id" />
+</resources>

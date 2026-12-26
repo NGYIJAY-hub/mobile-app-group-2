@@ -22,11 +22,28 @@
         android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
         app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
         app:menu="@menu/main_toolbar"
+        app:contentInsetStartWithNavigation="0dp"
+        app:contentInsetStart="10dp"
         app:contentInsetEndWithActions="0dp"
-        app:titleTextAppearance="@style/TextAppearance.AwasUM.ToolbarTitle"
         app:subtitleTextAppearance="@style/TextAppearance.AwasUM.ToolbarSubtitle"
-        app:navigationIconTint="@color/gold"
-        app:title="@string/app_name">
+        app:navigationIconTint="@color/gold">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="52dp"
+            android:layout_gravity="start|center_vertical"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:id="@+id/headerAwasUmLogo"
+                android:layout_width="125dp"
+                android:layout_height="48dp"
+                android:src="@drawable/logo_awas_um"
+                android:contentDescription="@string/app_name"
+                android:scaleType="fitStart" />
+
+        </LinearLayout>
 
         <LinearLayout
             android:id="@+id/headerLogos"
@@ -38,21 +55,22 @@
             android:gravity="center_vertical">
 
             <ImageView
-                android:layout_width="48dp"
-                android:layout_height="48dp"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
                 android:src="@drawable/logo_um_white"
                 android:contentDescription="@string/um_logo_description"
                 android:scaleType="fitCenter" />
 
             <ImageView
                 android:id="@+id/headerFacultyLogo"
-                android:layout_width="79dp"
-                android:layout_height="48dp"
-                android:layout_marginStart="12dp"
+                android:layout_width="72dp"
+                android:layout_height="44dp"
+                android:layout_marginStart="8dp"
                 android:src="@drawable/logo_fsktm"
                 android:contentDescription="@string/fsktm_logo_description"
                 android:scaleType="fitCenter" />
         </LinearLayout>
+
     </com.google.android.material.appbar.MaterialToolbar>
 
     <View

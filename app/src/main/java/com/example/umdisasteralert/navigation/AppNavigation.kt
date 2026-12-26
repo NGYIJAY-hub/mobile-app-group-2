@@ -40,7 +40,7 @@ object AppNavigation {
         }
         navController.addOnDestinationChangedListener { _, destination, _ ->
             val isAdmin = destination.id == R.id.adminFragment
-            toolbar.setTitle(R.string.app_name)
+            toolbar.title = null
             toolbar.subtitle = destination.label
             bottomNavigation.isVisible = !isAdmin
             toolbar.menu.findItem(R.id.openAdmin).isVisible = !isAdmin

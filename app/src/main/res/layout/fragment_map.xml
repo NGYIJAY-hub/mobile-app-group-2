@@ -249,62 +249,70 @@
         <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:scrollbars="none">
+
+            <com.google.android.material.chip.ChipGroup
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/mapZoneCategoryGroup"
+                app:singleSelection="true"
+                app:selectionRequired="true"
+                app:singleLine="true"
+                app:checkedChip="@id/filterZoneAll"
+                app:chipSpacingHorizontal="6dp">
+
+                <com.google.android.material.chip.Chip
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:id="@+id/filterZoneAll"
+                    android:text="@string/zone_cat_all"
+                    android:checkable="true"
+                    android:checked="true" />
+
+                <com.google.android.material.chip.Chip
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:id="@+id/filterZoneFaculties"
+                    android:text="@string/zone_cat_faculties"
+                    android:checkable="true"
+                    android:checked="false" />
+
+                <com.google.android.material.chip.Chip
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:id="@+id/filterZoneColleges"
+                    android:text="@string/zone_cat_colleges"
+                    android:checkable="true"
+                    android:checked="false" />
+
+                <com.google.android.material.chip.Chip
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:id="@+id/filterZoneLandmarks"
+                    android:text="@string/zone_cat_landmarks"
+                    android:checkable="true"
+                    android:checked="false" />
+
+            </com.google.android.material.chip.ChipGroup>
+
+        </HorizontalScrollView>
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
             android:scrollbars="none">
 
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <com.google.android.material.button.MaterialButton
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/zoneMainGate"
-                    android:text="@string/zone_maingate"
-                    style="@style/Widget.AwasUM.OutlineButton"
-                    app:icon="@drawable/ic_location"
-                    app:iconSize="18dp"
-                    app:iconGravity="textStart"
-                    android:layout_marginEnd="5dp"
-                    android:textSize="12sp" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/zoneDtc"
-                    android:text="@string/zone_dtc"
-                    style="@style/Widget.AwasUM.OutlineButton"
-                    app:icon="@drawable/ic_location"
-                    app:iconSize="18dp"
-                    app:iconGravity="textStart"
-                    android:layout_marginEnd="5dp"
-                    android:textSize="12sp" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/zoneLaw"
-                    android:text="@string/zone_law"
-                    style="@style/Widget.AwasUM.OutlineButton"
-                    app:icon="@drawable/ic_location"
-                    app:iconSize="18dp"
-                    app:iconGravity="textStart"
-                    android:layout_marginEnd="5dp"
-                    android:textSize="12sp" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/zoneKk3"
-                    android:text="@string/zone_kk3"
-                    style="@style/Widget.AwasUM.OutlineButton"
-                    app:icon="@drawable/ic_location"
-                    app:iconSize="18dp"
-                    app:iconGravity="textStart"
-                    android:layout_marginEnd="5dp"
-                    android:textSize="12sp" />
-
-            </LinearLayout>
+                android:orientation="horizontal"
+                android:id="@+id/mapZoneChoices" />
 
         </HorizontalScrollView>
 

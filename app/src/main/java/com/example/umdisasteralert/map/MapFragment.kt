@@ -43,7 +43,14 @@ import org.maplibre.android.maps.MapLibreMapOptions
 import org.maplibre.android.maps.MapView
 import org.maplibre.android.maps.Style
 
-private data class CampusZone(val buttonId: Int, val nameId: Int, val position: LatLng)
+private enum class ZoneCategory { ALL, FACULTIES, COLLEGES, LANDMARKS }
+
+private data class CampusZone(
+    val buttonId: Int,
+    val nameId: Int,
+    val position: LatLng,
+    val category: ZoneCategory = ZoneCategory.LANDMARKS
+)
 
 private sealed interface MapTarget {
     data class Zone(val zone: CampusZone) : MapTarget
@@ -54,12 +61,50 @@ private sealed interface MapTarget {
 class MapFragment : Fragment(R.layout.fragment_map) {
     private val environment: EnvironmentViewModel by activityViewModels()
 
-    // Landmark positions from OpenStreetMap: KL gate, DTC entrance, law faculty and KK3.
+    // Full campus locations list: Landmarks, 14 Faculties, and 12 Residential Colleges (KK1-KK12).
     private val zones = listOf(
-        CampusZone(R.id.zoneMainGate, R.string.zone_maingate, LatLng(3.1187634, 101.6630247)),
-        CampusZone(R.id.zoneDtc, R.string.zone_dtc, LatLng(3.1218932, 101.6571664)),
-        CampusZone(R.id.zoneLaw, R.string.zone_law, LatLng(3.1181871, 101.6612255)),
-        CampusZone(R.id.zoneKk3, R.string.zone_kk3, LatLng(3.1240182, 101.6506015))
+        // Landmarks
+        CampusZone(R.id.zoneMainGate, R.string.zone_maingate, LatLng(3.1187634, 101.6630247), ZoneCategory.LANDMARKS),
+        CampusZone(R.id.zoneDtc, R.string.zone_dtc, LatLng(3.1218932, 101.6571664), ZoneCategory.LANDMARKS),
+        CampusZone(View.generateViewId(), R.string.zone_chancellery, LatLng(3.1200, 101.6565), ZoneCategory.LANDMARKS),
+        CampusZone(View.generateViewId(), R.string.zone_kps, LatLng(3.1215, 101.6552), ZoneCategory.LANDMARKS),
+        CampusZone(View.generateViewId(), R.string.zone_tasik_varsiti, LatLng(3.1226, 101.6548), ZoneCategory.LANDMARKS),
+        CampusZone(View.generateViewId(), R.string.zone_sports_complex, LatLng(3.1268, 101.6538), ZoneCategory.LANDMARKS),
+        CampusZone(View.generateViewId(), R.string.zone_library, LatLng(3.1211, 101.6561), ZoneCategory.LANDMARKS),
+        CampusZone(View.generateViewId(), R.string.zone_rimba_ilmu, LatLng(3.1292, 101.6558), ZoneCategory.LANDMARKS),
+        CampusZone(View.generateViewId(), R.string.zone_ummc, LatLng(3.1190, 101.6502), ZoneCategory.LANDMARKS),
+        CampusZone(View.generateViewId(), R.string.zone_pku, LatLng(3.1225, 101.6515), ZoneCategory.LANDMARKS),
+        CampusZone(View.generateViewId(), R.string.zone_security, LatLng(3.1205, 101.6570), ZoneCategory.LANDMARKS),
+
+        // Faculties
+        CampusZone(View.generateViewId(), R.string.zone_fass, LatLng(3.1207, 101.6548), ZoneCategory.FACULTIES),
+        CampusZone(View.generateViewId(), R.string.zone_fbe, LatLng(3.1188, 101.6540), ZoneCategory.FACULTIES),
+        CampusZone(View.generateViewId(), R.string.zone_fbu, LatLng(3.1197, 101.6544), ZoneCategory.FACULTIES),
+        CampusZone(View.generateViewId(), R.string.zone_fsktm, LatLng(3.1283, 101.6505), ZoneCategory.FACULTIES),
+        CampusZone(View.generateViewId(), R.string.zone_fca, LatLng(3.1223, 101.6559), ZoneCategory.FACULTIES),
+        CampusZone(View.generateViewId(), R.string.zone_dentistry, LatLng(3.1192, 101.6521), ZoneCategory.FACULTIES),
+        CampusZone(View.generateViewId(), R.string.zone_education, LatLng(3.1176, 101.6558), ZoneCategory.FACULTIES),
+        CampusZone(View.generateViewId(), R.string.zone_engineering, LatLng(3.1177, 101.6517), ZoneCategory.FACULTIES),
+        CampusZone(View.generateViewId(), R.string.zone_fll, LatLng(3.1213, 101.6536), ZoneCategory.FACULTIES),
+        CampusZone(R.id.zoneLaw, R.string.zone_law, LatLng(3.1181871, 101.6612255), ZoneCategory.FACULTIES),
+        CampusZone(View.generateViewId(), R.string.zone_medicine, LatLng(3.1198, 101.6513), ZoneCategory.FACULTIES),
+        CampusZone(View.generateViewId(), R.string.zone_pharmacy, LatLng(3.1189, 101.6527), ZoneCategory.FACULTIES),
+        CampusZone(View.generateViewId(), R.string.zone_science, LatLng(3.1235, 101.6542), ZoneCategory.FACULTIES),
+        CampusZone(View.generateViewId(), R.string.zone_sports, LatLng(3.1278, 101.6534), ZoneCategory.FACULTIES),
+
+        // Residential Colleges (Kolej Kediaman)
+        CampusZone(View.generateViewId(), R.string.zone_kk1, LatLng(3.1220, 101.6596), ZoneCategory.COLLEGES),
+        CampusZone(View.generateViewId(), R.string.zone_kk2, LatLng(3.1228, 101.6606), ZoneCategory.COLLEGES),
+        CampusZone(R.id.zoneKk3, R.string.zone_kk3, LatLng(3.1240182, 101.6506015), ZoneCategory.COLLEGES),
+        CampusZone(View.generateViewId(), R.string.zone_kk4, LatLng(3.1265, 101.6521), ZoneCategory.COLLEGES),
+        CampusZone(View.generateViewId(), R.string.zone_kk5, LatLng(3.1270, 101.6510), ZoneCategory.COLLEGES),
+        CampusZone(View.generateViewId(), R.string.zone_kk6, LatLng(3.1185, 101.6568), ZoneCategory.COLLEGES),
+        CampusZone(View.generateViewId(), R.string.zone_kk7, LatLng(3.1261, 101.6542), ZoneCategory.COLLEGES),
+        CampusZone(View.generateViewId(), R.string.zone_kk8, LatLng(3.1287, 101.6517), ZoneCategory.COLLEGES),
+        CampusZone(View.generateViewId(), R.string.zone_kk9, LatLng(3.1239, 101.6628), ZoneCategory.COLLEGES),
+        CampusZone(View.generateViewId(), R.string.zone_kk10, LatLng(3.1248, 101.6620), ZoneCategory.COLLEGES),
+        CampusZone(View.generateViewId(), R.string.zone_kk11, LatLng(3.1158, 101.6575), ZoneCategory.COLLEGES),
+        CampusZone(View.generateViewId(), R.string.zone_kk12, LatLng(3.1274, 101.6562), ZoneCategory.COLLEGES)
     )
     private var activeZone = zones.first()
     private var activeGauge: MonitoringSite? = null
@@ -67,6 +112,7 @@ class MapFragment : Fragment(R.layout.fragment_map) {
     private var mapView: MapView? = null
     private var map: MapLibreMap? = null
     private val targets = mutableMapOf<Long, MapTarget>()
+    private val zoneButtons = mutableMapOf<CampusZone, MaterialButton>()
     private val gaugeButtons = mutableMapOf<MonitoringSite, MaterialButton>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -138,13 +184,14 @@ class MapFragment : Fragment(R.layout.fragment_map) {
             }
         }
 
-        zones.forEach { zone ->
-            view.findViewById<MaterialButton>(zone.buttonId).setOnClickListener {
-                selectZone(view, zone, moveCamera = true)
-            }
-        }
+        createZoneButtons(view)
         createGaugeButtons(view)
         updateSelection(view)
+
+        view.findViewById<ChipGroup>(R.id.mapZoneCategoryGroup).setOnCheckedStateChangeListener { _, _ ->
+            createZoneButtons(view)
+            renderMarkers()
+        }
 
         val group = view.findViewById<ChipGroup>(R.id.mapFilterGroup)
         group.setOnCheckedStateChangeListener { _, _ ->
@@ -237,6 +284,7 @@ class MapFragment : Fragment(R.layout.fragment_map) {
 
     override fun onDestroyView() {
         targets.clear()
+        zoneButtons.clear()
         gaugeButtons.clear()
         map = null
         mapView?.onDestroy()
@@ -261,6 +309,39 @@ class MapFragment : Fragment(R.layout.fragment_map) {
             focusGauge(site)
         }
         updateSelection(view)
+    }
+
+    private fun createZoneButtons(view: View) {
+        val row = view.findViewById<LinearLayout>(R.id.mapZoneChoices) ?: return
+        row.removeAllViews()
+        zoneButtons.clear()
+
+        val categoryGroup = view.findViewById<ChipGroup>(R.id.mapZoneCategoryGroup)
+        val selectedCategory = when (categoryGroup?.checkedChipId) {
+            R.id.filterZoneFaculties -> ZoneCategory.FACULTIES
+            R.id.filterZoneColleges -> ZoneCategory.COLLEGES
+            R.id.filterZoneLandmarks -> ZoneCategory.LANDMARKS
+            else -> ZoneCategory.ALL
+        }
+
+        val filteredZones = if (selectedCategory == ZoneCategory.ALL) zones
+            else zones.filter { it.category == selectedCategory }
+
+        filteredZones.forEach { zone ->
+            val button = MaterialButton(requireContext()).apply {
+                id = zone.buttonId
+                text = getString(zone.nameId)
+                textSize = 12f
+                isAllCaps = false
+                cornerRadius = dp(10)
+                strokeWidth = dp(1)
+                strokeColor = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.line))
+                layoutParams = LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(5) }
+                setOnClickListener { selectZone(view, zone, moveCamera = true) }
+            }
+            zoneButtons[zone] = button
+            row.addView(button)
+        }
     }
 
     private fun createGaugeButtons(view: View) {
@@ -292,8 +373,8 @@ class MapFragment : Fragment(R.layout.fragment_map) {
         }
         styleButton(view.findViewById(R.id.mapCampusCenter), group.checkedChipId != R.id.filterFlood)
         styleButton(view.findViewById(R.id.mapRiverCenter), group.checkedChipId == R.id.filterFlood)
-        zones.forEach { zone ->
-            styleButton(view.findViewById(zone.buttonId), activeGauge == null && zone == activeZone)
+        zoneButtons.forEach { (zone, button) ->
+            styleButton(button, activeGauge == null && zone == activeZone)
         }
         gaugeButtons.forEach { (site, button) -> styleButton(button, activeGauge == site) }
 
@@ -374,7 +455,17 @@ class MapFragment : Fragment(R.layout.fragment_map) {
         targets.clear()
         val context = requireContext()
         if (filter != R.id.filterFlood) {
-            zones.forEach { zone ->
+            val categoryGroup = root.findViewById<ChipGroup>(R.id.mapZoneCategoryGroup)
+            val selectedCategory = when (categoryGroup?.checkedChipId) {
+                R.id.filterZoneFaculties -> ZoneCategory.FACULTIES
+                R.id.filterZoneColleges -> ZoneCategory.COLLEGES
+                R.id.filterZoneLandmarks -> ZoneCategory.LANDMARKS
+                else -> ZoneCategory.ALL
+            }
+            val filteredZones = if (selectedCategory == ZoneCategory.ALL) zones
+                else zones.filter { it.category == selectedCategory }
+
+            filteredZones.forEach { zone ->
                 val marker = ready.addMarker(MarkerOptions()
                     .position(zone.position)
                     .title(getString(zone.nameId))
