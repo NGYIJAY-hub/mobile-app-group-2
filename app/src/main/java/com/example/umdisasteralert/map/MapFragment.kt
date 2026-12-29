@@ -27,6 +27,7 @@ import androidx.navigation.fragment.findNavController
 import com.example.umdisasteralert.R
 import com.example.umdisasteralert.data.model.HydrologySnapshot
 import com.example.umdisasteralert.data.model.MonitoringSite
+import com.example.umdisasteralert.reports.ReportFragment
 import com.example.umdisasteralert.utils.GaugeCondition
 import com.example.umdisasteralert.utils.HydrologyPresentation
 import com.example.umdisasteralert.viewmodel.EnvironmentViewModel
@@ -60,6 +61,8 @@ private sealed interface MapTarget {
 @Suppress("DEPRECATION")
 class MapFragment : Fragment(R.layout.fragment_map) {
     private val environment: EnvironmentViewModel by activityViewModels()
+    private val pickingReportLocation: Boolean
+        get() = arguments?.getBoolean("pickReportLocation") == true
 
     // Full campus locations list: Landmarks, 14 Faculties, and 12 Residential Colleges (KK1-KK12).
     private val zones = listOf(
@@ -218,10 +221,20 @@ class MapFragment : Fragment(R.layout.fragment_map) {
         view.findViewById<View>(R.id.mapAttribution).setOnClickListener {
             openSite("https://www.openstreetmap.org/copyright")
         }
-        view.findViewById<View>(R.id.mapReportButton).setOnClickListener {
-            val location = activeGauge?.stationName ?: getString(activeZone.nameId)
-            val arguments = Bundle().apply { putString("initialLocation", location) }
-            findNavController().navigate(R.id.reportFragment, arguments)
+        view.findViewById<Button>(R.id.mapUseReportLocation).apply {
+            isVisible = pickingReportLocation
+            setOnClickListener {
+                val result = Bundle().apply { putString("location", selectedLocation()) }
+                parentFragmentManager.setFragmentResult(ReportFragment.LOCATION_RESULT, result)
+                findNavController().popBackStack()
+            }
+        }
+        view.findViewById<View>(R.id.mapReportButton).apply {
+            isVisible = !pickingReportLocation
+            setOnClickListener {
+                val arguments = Bundle().apply { putString("initialLocation", selectedLocation()) }
+                findNavController().navigate(R.id.reportFragment, arguments)
+            }
         }
         view.findViewById<View>(R.id.mapStationSource).setOnClickListener {
             val site = activeGauge ?: return@setOnClickListener
@@ -348,6 +361,10 @@ class MapFragment : Fragment(R.layout.fragment_map) {
 
     private fun updateSelection(view: View) {
         val context = requireContext()
+        if (pickingReportLocation) {
+            view.findViewById<Button>(R.id.mapUseReportLocation).text =
+                getString(R.string.map_use_report_location, selectedLocation())
+        }
         val group = view.findViewById<RadioGroup>(R.id.mapFilterGroup)
         val filter = when (group.checkedRadioButtonId) {
             R.id.filterFlood -> R.string.filter_flood
@@ -397,6 +414,8 @@ class MapFragment : Fragment(R.layout.fragment_map) {
             }
         }
     }
+
+    private fun selectedLocation(): String = activeGauge?.stationName ?: getString(activeZone.nameId)
 
     private fun styleButton(button: Button, selected: Boolean) {
         val context = requireContext()

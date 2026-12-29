@@ -6,7 +6,7 @@ Android campus climate-hazard monitoring and community reporting application for
 
 Open this repository's root folder in Android Studio. The app uses Kotlin, XML, and the application ID `com.example.umdisasteralert`. Use JDK 25 and Android SDK 37, as configured by the existing project, and sync Gradle.
 
-Run the `app` configuration on an emulator or connected Android device. Dashboard is the starting screen. Use the bottom navigation to visit Alerts, Map, Reports and Safety. The toolbar overflow menu opens the restricted Admin workspace preview.
+Run the `app` configuration on an emulator or connected Android device. Dashboard is the starting screen. Use the bottom navigation to visit Alerts, Map, Reports and Safety. The toolbar overflow menu opens the same-device Admin review workspace.
 
 ```sh
 bash ./gradlew :app:assembleDebug :app:testDebugUnitTest
@@ -15,20 +15,20 @@ bash ./gradlew :app:connectedDebugAndroidTest
 
 The second command requires a running emulator or connected device.
 
-## UI preview
+## App screens
 
 The six modules use a navy, gold and white institutional design in native Android XML layouts, with blue, teal and lavender informational accents, colour-coded status labels, and illustrations for current and forecast weather. Both marks sit directly on the continuous navy toolbar, using UM's official reverse-white logo and a white rendering of the published faculty mark.
 
-| Module | Preview behaviour |
+| Module | Behaviour |
 |---|---|
 | Dashboard | Current modeled weather, hourly rainfall, US AQI, PM2.5 and PM10, six-hour forecast, prototype rainfall indicator, national weather notices, JPS river levels and campus rainfall, and manual refresh. |
 | Alerts | Current METMalaysia national notices with affected areas and validity periods, severity guide, history state and device-local hazard and zone preferences. The JPS alert integration includes a notification channel and an emergency dialog. |
 | Campus map | Interactive MapLibre street map of UM with OpenStreetMap tiles, campus locations grouped by category, nearby JPS river gauges, campus rainfall, hazard filters, and selectable markers. Report creation can prefill a selected location. |
-| Community reports | Category, location, description and photo fields. Keyword-based category suggestions and a validated local report review. |
+| Community reports | Category, map or typed location, description and optional photo. Keyword-based suggestions, confirmation, Room submission and device-local report history. |
 | Safety | Emergency contact dialer, flood, heavy rain and haze guides, official links and assembly-point/announcement state. |
-| Admin | Restricted workspace, report status overview and disabled management actions pending authentication. |
+| Admin | Same-device report queue with photo review, verification, rejection and resolution. |
 
-Weather, air quality, national weather notices and JPS hydrology observations are connected to public feeds. Official Malaysian air-quality station readings, campus incident feeds and report submission are awaiting integration. Report photos and form details are used locally for preview.
+Weather, air quality, national weather notices and JPS hydrology observations are connected to public feeds. Official Malaysian air-quality station readings and shared campus incident feeds are awaiting integration. Submitted reports and photo evidence are stored and reviewed on the same device.
 
 ## WIA2007 UI scope
 
@@ -37,11 +37,21 @@ Weather, air quality, national weather notices and JPS hydrology observations ar
 | Lectures 3–4, layouts, views and widgets | `res/layout/` uses XML layout containers, text and image views, buttons and scrolling. `fragment_reports.xml` uses a `Spinner` with an `ArrayAdapter` and `EditText` fields. `fragment_map.xml` uses radio groups for hazard and campus location filters. `fragment_alerts.xml` uses switches and checkboxes. |
 | Lectures 5–6, fragments and navigation | `activity_main.xml` hosts the AppCompat `Toolbar`, `NavHostFragment` and `BottomNavigationView`. `app_nav_graph.xml` links the six screen fragments. A `Bundle` passes the selected campus location into the report form. |
 | Lecture 7, UI accessibility | The report form associates field labels with inputs, announces category validation errors and gives controls a 48 dp minimum touch target. The dashboard and map display textual status labels alongside colour. |
-| Lecture 8, data storage | Alerts saves hazard and zone preferences using `SharedPreferences`. |
+| Lectures 8–9, data storage | Alerts saves hazard and zone preferences using `SharedPreferences`. Reporting uses Room with an entity, DAO and on-device SQLite database. |
 | Lecture 10, location | `MapFragment.kt` follows the lecture's `MapView` pattern for loading a map, handling its lifecycle, and responding to marker selections. The lecture demonstrates Google Maps SDK. AwasUM uses MapLibre with OpenStreetMap tiles for its campus map. |
 | Lecture 12, permissions | The manifest declares Internet access for the map and live feeds and notification permission for JPS alerts. The reporting screen opens Android's system picker for the selected photo. |
 
 The live feed clients and MapLibre are integrations behind the XML screens. For a UI walkthrough, start with `activity_main.xml`, `app_nav_graph.xml` and `fragment_reports.xml`, then trace the click listeners and report validation in `ReportFragment.kt`.
+
+## Local reporting demo
+
+1. Open Reports, choose a category, enter a description and choose a campus location using the map or text field. A photo is optional.
+2. Tap **Review report**, then **Submit report**. The history shows **Pending verification**.
+3. Use the toolbar overflow menu to open **Admin**. Tap the report, inspect its details, and confirm **Verify** or **Reject**. A verified report can be marked **Resolved**. Return to Reports to see the recorded decision.
+
+The Room classes live in `data/local/`. The DAO selects lightweight report summaries for the lists and loads the bounded JPEG only when a report is opened. A unique report ID makes a save retry safe. The status update checks the currently stored status before it writes. The database is excluded from Android backup and device transfer. The demo operates on one app installation, and anyone using that installation can access its local reviewer.
+
+The [UI development walkthrough](docs/WIA2007-UI-development.md) explains screen structure, styling, navigation, accessibility and how the report and admin views connect to Room.
 
 ### AI usage log entry for the UI scope review
 
@@ -88,7 +98,7 @@ The dashboard, alerts and map share an activity-scoped ViewModel. Weather, air q
 
 - `FloodRiskService` and `RiskLevel` classify rainfall and build example alert messages. Zone rainfall is simulated, and the prototype thresholds need validation before use with live sources.
 - `ReportClassifier` suggests categories using English and Malay keywords, estimates severity and validates report input. The report form connects the keyword suggestion and input validation. ML Kit image labelling remains a future integration.
-- `AuthValidator` checks UM email format and password rules. User authentication and roles require a backend.
+- `AuthValidator` checks UM email format and password rules. Shared user authentication and server-enforced roles require a backend.
 - `ChatbotService` uses keyword-based replies. It is a prototype awaiting AI service integration.
 - `RouteSafetyChecker` uses simulated routes and zone risks. Route checking is outside the current six-module scope.
 
@@ -97,7 +107,7 @@ The existing logic and unit tests are retained. Simulated rainfall and route val
 ## Team handoff
 
 - **UI developer** — review the six drafted native layouts, refine the design and keep the navigation IDs and accessibility labels stable.
-- **Database developer** — agree the model and repository contracts, then implement authentication, authoritative roles, incident storage and status updates, verification, announcements and safety content.
+- **Database developer** — agree the model and repository contracts, then implement shared authentication, authoritative roles, report synchronization, announcements and safety content.
 - **Programmer** — validate prototype rainfall thresholds, connect official air-quality station data, connect alert preferences to notifications, integrate report services and ML Kit, and enforce administrator permissions at the data layer.
 
 All six module destinations are declared in the navigation graph. Jetpack Navigation fragment and UI libraries are added through the version catalog.

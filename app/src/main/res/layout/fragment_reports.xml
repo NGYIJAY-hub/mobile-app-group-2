@@ -148,7 +148,17 @@
                 android:layout_marginTop="6dp"
                 android:hint="@string/report_location_hint"
                 android:inputType="textCapWords"
+                android:maxLength="180"
                 android:maxLines="1" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/chooseReportLocationButton"
+                style="@style/Widget.AwasUM.OutlineButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:drawableStart="@drawable/ic_location"
+                android:text="@string/report_choose_location" />
 
             <TextView
                 android:layout_width="match_parent"
@@ -169,6 +179,7 @@
                 android:layout_marginTop="6dp"
                 android:hint="@string/report_description_hint"
                 android:inputType="textCapSentences|textMultiLine"
+                android:maxLength="2000"
                 android:gravity="top|start"
                 android:minLines="4"
                 android:maxLines="7" />
@@ -236,6 +247,7 @@
                     android:contentDescription="@string/report_photo_preview" />
 
                 <ImageView
+                    android:id="@+id/photoPlaceholder"
                     android:layout_width="42dp"
                     android:layout_height="42dp"
                     android:src="@drawable/ic_camera"
@@ -325,15 +337,16 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/report_history_empty"
+                android:id="@+id/localReportsMessage"
+                android:accessibilityLiveRegion="polite"
+                android:text="@string/reports_loading"
                 android:textAppearance="@style/TextAppearance.AwasUM.Title" />
 
-            <TextView
+            <LinearLayout
+                android:id="@+id/localReportsList"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/report_history_desc"
-                android:textAppearance="@style/TextAppearance.AwasUM.Body"
-                android:layout_marginTop="6dp" />
+                android:orientation="vertical" />
 
         </LinearLayout>
 
@@ -356,53 +369,12 @@
             android:padding="14dp"
             android:layout_marginTop="10dp">
 
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:layout_marginTop="0dp"
-                android:gravity="center_vertical">
-
-                <ImageView
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
-                    android:src="@drawable/ic_history"
-                    android:contentDescription="@null"
-                    android:importantForAccessibility="no"
-                    android:background="@drawable/bg_blue_tile"
-                    android:padding="10dp"
-                    app:tint="@color/blue" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:layout_weight="1"
-                    android:layout_marginStart="10dp">
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/status_new"
-                        android:textAppearance="@style/TextAppearance.AwasUM.Title"
-                        android:textSize="14sp" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/status_new_desc"
-                        android:textAppearance="@style/TextAppearance.AwasUM.Caption"
-                        android:layout_marginTop="2dp" />
-
-                </LinearLayout>
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginTop="10dp"
                 android:gravity="center_vertical">
 
                 <ImageView
@@ -517,6 +489,48 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/status_resolved_desc"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                        android:layout_marginTop="2dp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="10dp"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:src="@drawable/ic_warning"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:background="@drawable/bg_danger_tile"
+                    android:padding="10dp"
+                    app:tint="@color/danger" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_weight="1"
+                    android:layout_marginStart="10dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/status_rejected"
+                        android:textAppearance="@style/TextAppearance.AwasUM.Title"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/status_rejected_desc"
                         android:textAppearance="@style/TextAppearance.AwasUM.Caption"
                         android:layout_marginTop="2dp" />
 

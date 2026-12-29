@@ -26,7 +26,6 @@ object AppNavigation {
         toolbar.setNavigationOnClickListener { navController.navigateUp() }
         bottomNavigation.setupWithNavController(navController)
 
-        // The admin destination previews the management UI while role verification is pending.
         toolbar.setOnMenuItemClickListener { item ->
             if (item.itemId == R.id.openAdmin) {
                 navController.navigate(R.id.adminFragment)
@@ -35,12 +34,15 @@ object AppNavigation {
                 false
             }
         }
-        navController.addOnDestinationChangedListener { _, destination, _ ->
+        navController.addOnDestinationChangedListener { _, destination, arguments ->
             val isAdmin = destination.id == R.id.adminFragment
+            val isLocationPicker = destination.id == R.id.mapFragment &&
+                arguments?.getBoolean("pickReportLocation") == true
             toolbar.subtitle = destination.label
-            toolbar.navigationIcon = if (isAdmin) upArrow else null
-            bottomNavigation.isVisible = !isAdmin
-            toolbar.menu.findItem(R.id.openAdmin).isVisible = !isAdmin
+            val showUp = isAdmin || isLocationPicker
+            toolbar.navigationIcon = if (showUp) upArrow else null
+            bottomNavigation.isVisible = !showUp
+            toolbar.menu.findItem(R.id.openAdmin).isVisible = !showUp
         }
     }
 }

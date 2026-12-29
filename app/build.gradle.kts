@@ -16,6 +16,11 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        javaCompileOptions {
+            annotationProcessorOptions {
+                arguments["room.schemaLocation"] = file("schemas").path
+            }
+        }
     }
 
     buildTypes {
@@ -42,6 +47,8 @@ dependencies {
     implementation(libs.androidx.navigation.ui.ktx)
     implementation(libs.maplibre.android)
     implementation(libs.okhttp)
+    implementation(libs.androidx.room.runtime)
+    annotationProcessor(libs.androidx.room.compiler)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)

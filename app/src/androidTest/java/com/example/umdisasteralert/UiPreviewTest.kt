@@ -65,7 +65,7 @@ class UiPreviewTest {
     }
 
     @Test
-    fun alertPreferencesSaveLocallyAndAdminActionsRequireAccess() {
+    fun alertPreferencesSaveLocallyAndCampusContentStaysRestricted() {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             scenario.onActivity { activity ->
                 activity.findViewById<View>(R.id.alertsFragment).performClick()
@@ -86,8 +86,6 @@ class UiPreviewTest {
             }
             onView(withText(R.string.admin_heading)).check(matches(isDisplayed()))
             scenario.onActivity { activity ->
-                assertFalse(activity.findViewById<View>(R.id.adminVerify).isEnabled)
-                assertFalse(activity.findViewById<View>(R.id.adminReject).isEnabled)
                 assertFalse(activity.findViewById<View>(R.id.adminAnnouncement).isEnabled)
             }
         }

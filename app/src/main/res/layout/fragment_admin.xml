@@ -50,7 +50,7 @@
                 android:layout_height="50dp"
                 android:layout_marginStart="12dp"
                 android:background="@drawable/bg_blue_tile"
-                android:src="@drawable/ic_lock"
+                android:src="@drawable/ic_reports"
                 android:padding="12dp"
                 app:tint="@color/blue"
                 android:importantForAccessibility="no"
@@ -75,7 +75,7 @@
                 <ImageView
                     android:layout_width="44dp"
                     android:layout_height="44dp"
-                    android:src="@drawable/ic_lock"
+                    android:src="@drawable/ic_reports"
                     android:contentDescription="@null"
                     android:importantForAccessibility="no"
                     android:background="@drawable/bg_gold_tile"
@@ -99,7 +99,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/admin_locked"
+                        android:text="@string/admin_local_title"
                         android:textAppearance="@style/TextAppearance.AwasUM.Metric"
                         android:layout_marginTop="4dp"
                         android:textColor="@color/white"
@@ -112,7 +112,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/admin_lock_desc"
+                android:text="@string/admin_local_desc"
                 android:textAppearance="@style/TextAppearance.AwasUM.Body"
                 android:layout_marginTop="10dp"
                 android:textColor="@color/hero_muted" />
@@ -124,7 +124,7 @@
                 android:text="@string/admin_access_details"
                 style="@style/Widget.AwasUM.PrimaryButton"
                 android:layout_marginTop="12dp"
-                android:drawableStart="@drawable/ic_lock"
+                android:drawableStart="@drawable/ic_reports"
                 android:backgroundTint="@color/gold"
                 android:textColor="@color/navy_deep"
                 android:drawableTint="@color/navy_deep" />
@@ -180,7 +180,8 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/pending_admin_metric_value"
+                    android:id="@+id/adminPendingCount"
+                    android:text="@string/admin_metric_initial"
                     android:textAppearance="@style/TextAppearance.AwasUM.Metric"
                     android:layout_marginTop="4dp" />
 
@@ -228,7 +229,8 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/verified_admin_metric_value"
+                    android:id="@+id/adminVerifiedCount"
+                    android:text="@string/admin_metric_initial"
                     android:textAppearance="@style/TextAppearance.AwasUM.Metric"
                     android:layout_marginTop="4dp" />
 
@@ -273,7 +275,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/new_admin_metric_label"
+                    android:text="@string/status_rejected"
                     android:textAppearance="@style/TextAppearance.AwasUM.Title"
                     android:layout_marginTop="9dp"
                     android:textSize="14sp" />
@@ -281,14 +283,15 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/new_admin_metric_value"
+                    android:id="@+id/adminRejectedCount"
+                    android:text="@string/admin_metric_initial"
                     android:textAppearance="@style/TextAppearance.AwasUM.Metric"
                     android:layout_marginTop="4dp" />
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/new_admin_metric_unit"
+                    android:text="@string/rejected_admin_metric_unit"
                     android:textAppearance="@style/TextAppearance.AwasUM.Caption"
                     android:layout_marginTop="3dp" />
 
@@ -329,7 +332,8 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/resolved_admin_metric_value"
+                    android:id="@+id/adminResolvedCount"
+                    android:text="@string/admin_metric_initial"
                     android:textAppearance="@style/TextAppearance.AwasUM.Metric"
                     android:layout_marginTop="4dp" />
 
@@ -366,49 +370,16 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/admin_queue_empty"
+                android:id="@+id/localReportsMessage"
+                android:accessibilityLiveRegion="polite"
+                android:text="@string/reports_loading"
                 android:textAppearance="@style/TextAppearance.AwasUM.Title" />
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/admin_queue_desc"
-                android:textAppearance="@style/TextAppearance.AwasUM.Body"
-                android:layout_marginTop="6dp" />
-
             <LinearLayout
+                android:id="@+id/localReportsList"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginTop="4dp"
-                android:gravity="center_vertical">
-
-                <androidx.appcompat.widget.AppCompatButton
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/adminVerify"
-                    android:text="@string/admin_verify"
-                    style="@style/Widget.AwasUM.PrimaryButton"
-                    android:layout_marginTop="0dp"
-                    android:drawableStart="@drawable/ic_check"
-                    android:layout_weight="1"
-                    android:enabled="false" />
-
-                <View
-                    android:layout_width="8dp"
-                    android:layout_height="1dp" />
-
-                <androidx.appcompat.widget.AppCompatButton
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/adminReject"
-                    android:text="@string/admin_reject"
-                    style="@style/Widget.AwasUM.OutlineButton"
-                    android:layout_marginTop="0dp"
-                    android:layout_weight="1"
-                    android:enabled="false" />
-
-            </LinearLayout>
+                android:orientation="vertical" />
 
         </LinearLayout>
 

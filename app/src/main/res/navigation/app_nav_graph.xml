@@ -21,6 +21,7 @@
         android:label="@string/nav_map"
         tools:layout="@layout/fragment_map">
         <argument android:name="monitoringStation" app:argType="string" android:defaultValue="" />
+        <argument android:name="pickReportLocation" app:argType="boolean" android:defaultValue="false" />
     </fragment>
     <fragment
         android:id="@+id/reportFragment"
