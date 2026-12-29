@@ -51,10 +51,6 @@ MapLibre and the public environmental feeds are integration work beyond the lect
 
 ## Verification and team handoff
 
-The instrumentation suite exercises the six-screen navigation, map-to-report location selection, form validation, saved preferences, local submission and Admin verification. The Room test closes and reopens a test database, checks that photo bytes persist, and verifies that a second decision with an outdated status cannot overwrite the first. Run the commands in the [README](../README.md) and record the team's own walkthrough and test results before submission.
+The instrumentation suite exercises the six-screen navigation, map-to-report location selection, form validation, saved preferences, local submission and Admin verification. The Room test closes and reopens a test database, checks that photo bytes persist, and verifies that a second decision with an outdated status cannot overwrite the first. Run the commands in the [project guide](PROJECT.md) and record the team's own walkthrough and test results before submission.
 
-### AI usage log entry for this work
-
-- **Tool** Codex.
-- **Prompts** “can you now build the local reporting backend using Room for on-device storage, and keep the report submission and admin verification flow within our WIA2007 knowledge scope?” and “could i also get a full explanation regarding the UI development”.
-- **Use** Assisted with the Room classes, map result handling, report and admin screen updates, test coverage, and this documentation. Automated tests use synthetic reports and photos. The team can record its own walkthrough, feedback and subsequent changes in the submission log.
+The [AI usage log](AI-USAGE-LOG.md) records Codex assistance for the UI and reporting work.

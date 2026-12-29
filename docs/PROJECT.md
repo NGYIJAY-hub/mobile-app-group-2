@@ -1,4 +1,4 @@
-# AwasUM
+# AwasUM project guide
 
 Android campus climate-hazard monitoring and community reporting application for Universiti Malaya. The primary target is SDG 13.1 (disaster resilience), supported by SDG 6.b (community participation) and SDG 13.3 (climate education).
 
@@ -51,14 +51,9 @@ The live feed clients and MapLibre are integrations behind the XML screens. For 
 
 The Room classes live in `data/local/`. The DAO selects lightweight report summaries for the lists and loads the bounded JPEG only when a report is opened. A unique report ID makes a save retry safe. The status update checks the currently stored status before it writes. The database is excluded from Android backup and device transfer. The demo operates on one app installation, and anyone using that installation can access its local reviewer.
 
-The [UI development walkthrough](docs/WIA2007-UI-development.md) explains screen structure, styling, navigation, accessibility and how the report and admin views connect to Room.
+The [UI development walkthrough](WIA2007-UI-development.md) explains screen structure, styling, navigation, accessibility and how the report and admin views connect to Room.
 
-### AI usage log entry for the UI scope review
-
-- **Tool** Codex.
-- **Prompt** “in refference to this, please ensure all the UI structure is within our knowledge scope.” The prompt included the WIA2007 lectures and group project brief.
-- **Use** Compared the existing UI to the lectures and refined the layouts and related event handlers. In particular, the report form now uses a spinner and standard text fields, and map filters use radio buttons.
-- **Verification** The build and emulator tests exercise app navigation, map-to-report prefilling, form validation and local alert preferences. The team should record its own walkthrough, testing and subsequent changes in the submission log.
+The [AI usage log](AI-USAGE-LOG.md) records development assistance and verification.
 
 ### Branding and safety sources
 
