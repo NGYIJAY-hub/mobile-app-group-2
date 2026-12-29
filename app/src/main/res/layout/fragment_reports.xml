@@ -110,97 +110,68 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/report_category_label"
+                android:labelFor="@id/reportCategory"
                 android:textAppearance="@style/TextAppearance.AwasUM.Title"
                 android:layout_marginTop="16dp" />
 
-            <com.google.android.material.textfield.TextInputLayout
+            <Spinner
+                android:id="@+id/reportCategory"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
-                android:id="@+id/categoryField"
+                android:minHeight="48dp"
                 android:layout_marginTop="6dp"
-                android:hint="@string/report_category_hint"
-                app:startIconDrawable="@drawable/ic_warning"
-                app:startIconTint="@color/violet"
-                app:boxCornerRadiusTopStart="12dp"
-                app:boxCornerRadiusTopEnd="12dp"
-                app:boxCornerRadiusBottomStart="12dp"
-                app:boxCornerRadiusBottomEnd="12dp">
+                android:spinnerMode="dropdown" />
 
-                <AutoCompleteTextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/reportCategory"
-                    android:inputType="none"
-                    android:dropDownHeight="wrap_content"
-                    android:importantForAutofill="no" />
-
-            </com.google.android.material.textfield.TextInputLayout>
+            <TextView
+                android:id="@+id/reportCategoryError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:accessibilityLiveRegion="polite"
+                android:text="@string/report_error_category"
+                android:textAppearance="@style/TextAppearance.AwasUM.Caption"
+                android:textColor="@color/danger"
+                android:visibility="gone" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/report_location_label"
+                android:labelFor="@id/reportLocation"
                 android:textAppearance="@style/TextAppearance.AwasUM.Title"
                 android:layout_marginTop="14dp" />
 
-            <com.google.android.material.textfield.TextInputLayout
+            <EditText
+                android:id="@+id/reportLocation"
+                style="@style/Widget.AwasUM.ReportField"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                android:id="@+id/locationField"
                 android:layout_marginTop="6dp"
                 android:hint="@string/report_location_hint"
-                app:startIconDrawable="@drawable/ic_location"
-                app:startIconTint="@color/violet"
-                app:boxCornerRadiusTopStart="12dp"
-                app:boxCornerRadiusTopEnd="12dp"
-                app:boxCornerRadiusBottomStart="12dp"
-                app:boxCornerRadiusBottomEnd="12dp">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/reportLocation"
-                    android:inputType="textCapWords"
-                    android:maxLines="1"
-                    android:importantForAutofill="no" />
-
-            </com.google.android.material.textfield.TextInputLayout>
+                android:inputType="textCapWords"
+                android:maxLines="1" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/report_description_label"
+                android:labelFor="@id/reportDescription"
                 android:textAppearance="@style/TextAppearance.AwasUM.Title"
                 android:layout_marginTop="14dp"
                 android:drawableStart="@drawable/ic_edit"
                 android:drawableTint="@color/violet"
                 android:drawablePadding="7dp" />
 
-            <com.google.android.material.textfield.TextInputLayout
+            <EditText
+                android:id="@+id/reportDescription"
+                style="@style/Widget.AwasUM.ReportField"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                android:id="@+id/descriptionField"
                 android:layout_marginTop="6dp"
                 android:hint="@string/report_description_hint"
-                app:boxCornerRadiusTopStart="12dp"
-                app:boxCornerRadiusTopEnd="12dp"
-                app:boxCornerRadiusBottomStart="12dp"
-                app:boxCornerRadiusBottomEnd="12dp">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/reportDescription"
-                    android:inputType="textCapSentences|textMultiLine"
-                    android:gravity="top|start"
-                    android:minLines="4"
-                    android:maxLines="7"
-                    android:importantForAutofill="no" />
-
-            </com.google.android.material.textfield.TextInputLayout>
+                android:inputType="textCapSentences|textMultiLine"
+                android:gravity="top|start"
+                android:minLines="4"
+                android:maxLines="7" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -209,19 +180,17 @@
                 android:layout_marginTop="8dp"
                 android:gravity="center_vertical">
 
-                <com.google.android.material.button.MaterialButton
+                <androidx.appcompat.widget.AppCompatButton
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:id="@+id/suggestCategoryButton"
                     android:text="@string/suggest_category"
                     style="@style/Widget.AwasUM.TintedButton"
                     android:layout_marginTop="0dp"
-                    app:icon="@drawable/ic_info"
-                    app:iconSize="20dp"
-                    app:iconGravity="textStart"
-                    app:backgroundTint="@color/violet_soft"
+                    android:drawableStart="@drawable/ic_info"
+                    android:backgroundTint="@color/violet_soft"
                     android:textColor="@color/violet"
-                    app:iconTint="@color/violet" />
+                    android:drawableTint="@color/violet" />
 
             </LinearLayout>
 
@@ -293,19 +262,17 @@
                 android:layout_marginTop="4dp"
                 android:gravity="center_vertical">
 
-                <com.google.android.material.button.MaterialButton
+                <androidx.appcompat.widget.AppCompatButton
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:id="@+id/choosePhotoButton"
                     android:text="@string/choose_photo"
                     style="@style/Widget.AwasUM.OutlineButton"
                     android:layout_marginTop="0dp"
-                    app:icon="@drawable/ic_camera"
-                    app:iconSize="20dp"
-                    app:iconGravity="textStart"
+                    android:drawableStart="@drawable/ic_camera"
                     android:layout_weight="1" />
 
-                <com.google.android.material.button.MaterialButton
+                <androidx.appcompat.widget.AppCompatButton
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:id="@+id/removePhotoButton"
@@ -317,15 +284,14 @@
 
             </LinearLayout>
 
-            <com.google.android.material.button.MaterialButton
+            <androidx.appcompat.widget.AppCompatButton
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:id="@+id/reviewReportButton"
                 android:text="@string/review_report"
                 style="@style/Widget.AwasUM.PrimaryButton"
                 android:layout_marginTop="14dp"
-                app:icon="@drawable/ic_arrow"
-                app:iconSize="20dp"
+                android:drawableStart="@drawable/ic_arrow"
                 app:iconGravity="textStart" />
 
             <TextView

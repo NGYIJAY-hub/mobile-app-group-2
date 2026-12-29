@@ -117,19 +117,17 @@
                 android:layout_marginTop="10dp"
                 android:textColor="@color/hero_muted" />
 
-            <com.google.android.material.button.MaterialButton
+            <androidx.appcompat.widget.AppCompatButton
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:id="@+id/securityDialButton"
                 android:text="@string/security_dial"
                 style="@style/Widget.AwasUM.PrimaryButton"
                 android:layout_marginTop="12dp"
-                app:icon="@drawable/ic_phone"
-                app:iconSize="20dp"
-                app:iconGravity="textStart"
-                app:backgroundTint="@color/emergency_button"
+                android:drawableStart="@drawable/ic_phone"
+                android:backgroundTint="@color/emergency_button"
                 android:textColor="@color/emergency_ink"
-                app:iconTint="@color/emergency_ink" />
+                android:drawableTint="@color/emergency_ink" />
 
         </LinearLayout>
 
@@ -192,19 +190,17 @@
 
             </LinearLayout>
 
-            <com.google.android.material.button.MaterialButton
+            <androidx.appcompat.widget.AppCompatButton
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:id="@+id/guideFloodButton"
                 android:text="@string/guide_read_flood"
                 style="@style/Widget.AwasUM.TintedButton"
                 android:layout_marginTop="7dp"
-                app:icon="@drawable/ic_arrow"
-                app:iconSize="20dp"
-                app:iconGravity="textStart"
-                app:backgroundTint="@color/teal_soft"
+                android:drawableStart="@drawable/ic_arrow"
+                android:backgroundTint="@color/teal_soft"
                 android:textColor="@color/teal"
-                app:iconTint="@color/teal" />
+                android:drawableTint="@color/teal" />
 
         </LinearLayout>
 
@@ -256,19 +252,17 @@
 
             </LinearLayout>
 
-            <com.google.android.material.button.MaterialButton
+            <androidx.appcompat.widget.AppCompatButton
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:id="@+id/guideRainButton"
                 android:text="@string/guide_read_rain"
                 style="@style/Widget.AwasUM.TintedButton"
                 android:layout_marginTop="7dp"
-                app:icon="@drawable/ic_arrow"
-                app:iconSize="20dp"
-                app:iconGravity="textStart"
-                app:backgroundTint="@color/blue_soft"
+                android:drawableStart="@drawable/ic_arrow"
+                android:backgroundTint="@color/blue_soft"
                 android:textColor="@color/blue"
-                app:iconTint="@color/blue" />
+                android:drawableTint="@color/blue" />
 
         </LinearLayout>
 
@@ -320,19 +314,17 @@
 
             </LinearLayout>
 
-            <com.google.android.material.button.MaterialButton
+            <androidx.appcompat.widget.AppCompatButton
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:id="@+id/guideHazeButton"
                 android:text="@string/guide_read_haze"
                 style="@style/Widget.AwasUM.TintedButton"
                 android:layout_marginTop="7dp"
-                app:icon="@drawable/ic_arrow"
-                app:iconSize="20dp"
-                app:iconGravity="textStart"
-                app:backgroundTint="@color/violet_soft"
+                android:drawableStart="@drawable/ic_arrow"
+                android:backgroundTint="@color/violet_soft"
                 android:textColor="@color/violet"
-                app:iconTint="@color/violet" />
+                android:drawableTint="@color/violet" />
 
         </LinearLayout>
 
@@ -383,16 +375,14 @@
 
                 </LinearLayout>
 
-                <com.google.android.material.button.MaterialButton
+                <androidx.appcompat.widget.AppCompatButton
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:id="@+id/dialSecurity24"
                     android:text="@string/dial_security24"
                     style="@style/Widget.AwasUM.OutlineButton"
                     android:layout_marginTop="0dp"
-                    app:icon="@drawable/ic_phone"
-                    app:iconSize="20dp"
-                    app:iconGravity="textStart"
+                    android:drawableStart="@drawable/ic_phone"
                     android:textSize="12sp" />
 
             </LinearLayout>
@@ -431,16 +421,14 @@
 
                 </LinearLayout>
 
-                <com.google.android.material.button.MaterialButton
+                <androidx.appcompat.widget.AppCompatButton
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:id="@+id/dialClinic"
                     android:text="@string/dial_clinic"
                     style="@style/Widget.AwasUM.OutlineButton"
                     android:layout_marginTop="0dp"
-                    app:icon="@drawable/ic_phone"
-                    app:iconSize="20dp"
-                    app:iconGravity="textStart"
+                    android:drawableStart="@drawable/ic_phone"
                     android:textSize="12sp" />
 
             </LinearLayout>
@@ -479,16 +467,14 @@
 
                 </LinearLayout>
 
-                <com.google.android.material.button.MaterialButton
+                <androidx.appcompat.widget.AppCompatButton
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:id="@+id/dialNational"
                     android:text="@string/dial_national"
                     style="@style/Widget.AwasUM.OutlineButton"
                     android:layout_marginTop="0dp"
-                    app:icon="@drawable/ic_phone"
-                    app:iconSize="20dp"
-                    app:iconGravity="textStart"
+                    android:drawableStart="@drawable/ic_phone"
                     android:textSize="12sp" />
 
             </LinearLayout>
@@ -529,15 +515,14 @@
 
         </LinearLayout>
 
-        <com.google.android.material.button.MaterialButton
+        <androidx.appcompat.widget.AppCompatButton
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:id="@+id/aboutButton"
             android:text="@string/safety_about"
             style="@style/Widget.AwasUM.OutlineButton"
             android:layout_marginTop="14dp"
-            app:icon="@drawable/ic_info"
-            app:iconSize="20dp"
+            android:drawableStart="@drawable/ic_info"
             app:iconGravity="textStart" />
 
     </LinearLayout>

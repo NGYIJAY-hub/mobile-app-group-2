@@ -3,10 +3,10 @@ package com.example.umdisasteralert.utils
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import androidx.appcompat.app.AlertDialog
 import com.example.umdisasteralert.R
 import com.example.umdisasteralert.data.model.WeatherNotices
 import com.example.umdisasteralert.viewmodel.FeedState
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 object EnvironmentPresentation {
     fun weatherDescription(code: Int?): Int = when (code) {
@@ -109,7 +109,7 @@ object EnvironmentPresentation {
                 else -> notices
             }
         }
-        MaterialAlertDialogBuilder(context)
+        AlertDialog.Builder(context)
             .setTitle(R.string.warnings_dialog_title)
             .setMessage(message)
             .setNeutralButton(R.string.open_met_portal) { _, _ ->

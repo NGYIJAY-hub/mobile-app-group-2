@@ -45,15 +45,13 @@
 
             </LinearLayout>
 
-            <com.google.android.material.button.MaterialButton
+            <androidx.appcompat.widget.AppCompatButton
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:id="@+id/dashboardRefresh"
                 android:text="@string/refresh_data"
                 style="@style/Widget.AwasUM.TintedButton"
-                app:icon="@drawable/ic_refresh"
-                app:iconSize="18dp"
-                app:iconGravity="textStart"
+                android:drawableStart="@drawable/ic_refresh"
                 android:layout_marginTop="0dp"
                 android:textSize="12sp"
                 android:layout_marginStart="6dp" />
@@ -612,19 +610,17 @@
                 android:textAppearance="@style/TextAppearance.AwasUM.Caption"
                 android:layout_marginTop="4dp" />
 
-            <com.google.android.material.button.MaterialButton
+            <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/dashboardRiverMap"
                 style="@style/Widget.AwasUM.TintedButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="9dp"
                 android:text="@string/river_gauge_map"
-                app:icon="@drawable/ic_map"
-                app:iconGravity="textStart"
-                app:iconSize="18dp"
-                app:backgroundTint="@color/teal_soft"
+                android:drawableStart="@drawable/ic_map"
+                android:backgroundTint="@color/teal_soft"
                 android:textColor="@color/teal"
-                app:iconTint="@color/teal" />
+                android:drawableTint="@color/teal" />
         </LinearLayout>
 
         <TextView
@@ -747,15 +743,13 @@
                 android:id="@+id/dashboardWarningDetails"
                 android:layout_marginTop="7dp" />
 
-            <com.google.android.material.button.MaterialButton
+            <androidx.appcompat.widget.AppCompatButton
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:id="@+id/dashboardAlertsButton"
                 android:text="@string/dashboard_alert_link"
                 style="@style/Widget.AwasUM.OutlineButton"
-                app:icon="@drawable/ic_alerts"
-                app:iconSize="18dp"
-                app:iconGravity="textStart"
+                android:drawableStart="@drawable/ic_alerts"
                 android:layout_marginTop="7dp" />
 
         </LinearLayout>
@@ -778,15 +772,13 @@
             android:layout_marginTop="5dp"
             android:gravity="center_vertical">
 
-            <com.google.android.material.button.MaterialButton
+            <androidx.appcompat.widget.AppCompatButton
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:id="@+id/dashboardReportButton"
                 android:text="@string/dashboard_report"
                 style="@style/Widget.AwasUM.PrimaryButton"
-                app:icon="@drawable/ic_plus"
-                app:iconSize="18dp"
-                app:iconGravity="textStart"
+                android:drawableStart="@drawable/ic_plus"
                 android:layout_marginTop="0dp"
                 android:layout_weight="1" />
 
@@ -794,15 +786,13 @@
                 android:layout_width="8dp"
                 android:layout_height="1dp" />
 
-            <com.google.android.material.button.MaterialButton
+            <androidx.appcompat.widget.AppCompatButton
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:id="@+id/dashboardMapButton"
                 android:text="@string/dashboard_map"
                 style="@style/Widget.AwasUM.TintedButton"
-                app:icon="@drawable/ic_map"
-                app:iconSize="18dp"
-                app:iconGravity="textStart"
+                android:drawableStart="@drawable/ic_map"
                 android:layout_marginTop="0dp"
                 android:layout_weight="1" />
 

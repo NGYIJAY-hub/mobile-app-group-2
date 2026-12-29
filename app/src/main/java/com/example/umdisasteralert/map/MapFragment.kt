@@ -11,8 +11,10 @@ import android.net.Uri
 import android.os.Bundle
 import android.view.MotionEvent
 import android.view.View
+import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.LinearLayout
+import android.widget.RadioGroup
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
@@ -25,12 +27,10 @@ import androidx.navigation.fragment.findNavController
 import com.example.umdisasteralert.R
 import com.example.umdisasteralert.data.model.HydrologySnapshot
 import com.example.umdisasteralert.data.model.MonitoringSite
-import com.example.umdisasteralert.utils.HydrologyPresentation
 import com.example.umdisasteralert.utils.GaugeCondition
+import com.example.umdisasteralert.utils.HydrologyPresentation
 import com.example.umdisasteralert.viewmodel.EnvironmentViewModel
 import com.example.umdisasteralert.viewmodel.FeedState
-import com.google.android.material.button.MaterialButton
-import com.google.android.material.chip.ChipGroup
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.maplibre.android.annotations.IconFactory
@@ -112,8 +112,8 @@ class MapFragment : Fragment(R.layout.fragment_map) {
     private var mapView: MapView? = null
     private var map: MapLibreMap? = null
     private val targets = mutableMapOf<Long, MapTarget>()
-    private val zoneButtons = mutableMapOf<CampusZone, MaterialButton>()
-    private val gaugeButtons = mutableMapOf<MonitoringSite, MaterialButton>()
+    private val zoneButtons = mutableMapOf<CampusZone, Button>()
+    private val gaugeButtons = mutableMapOf<MonitoringSite, Button>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -123,7 +123,7 @@ class MapFragment : Fragment(R.layout.fragment_map) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         activeZone = zones.firstOrNull {
-            it.buttonId == savedInstanceState?.getInt("activeZone")
+            it.nameId == savedInstanceState?.getInt("activeZoneName")
         } ?: zones.first()
         val requestedStation = savedInstanceState?.getString("activeGauge")
             ?: arguments?.getString("monitoringStation")
@@ -186,20 +186,20 @@ class MapFragment : Fragment(R.layout.fragment_map) {
 
         createZoneButtons(view)
         createGaugeButtons(view)
-        updateSelection(view)
-
-        view.findViewById<ChipGroup>(R.id.mapZoneCategoryGroup).setOnCheckedStateChangeListener { _, _ ->
+        view.findViewById<RadioGroup>(R.id.mapZoneCategoryGroup).setOnCheckedChangeListener { _, _ ->
             createZoneButtons(view)
-            renderMarkers()
-        }
-
-        val group = view.findViewById<ChipGroup>(R.id.mapFilterGroup)
-        group.setOnCheckedStateChangeListener { _, _ ->
             updateSelection(view)
             renderMarkers()
         }
+
+        val group = view.findViewById<RadioGroup>(R.id.mapFilterGroup)
         if (savedInstanceState == null && (requestedStation == "nearby" || activeGauge != null)) {
             group.check(R.id.filterFlood)
+        }
+        updateSelection(view)
+        group.setOnCheckedChangeListener { _, _ ->
+            updateSelection(view)
+            renderMarkers()
         }
         view.findViewById<View>(R.id.mapCampusCenter).setOnClickListener {
             group.check(R.id.filterAll)
@@ -274,7 +274,7 @@ class MapFragment : Fragment(R.layout.fragment_map) {
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
-        outState.putInt("activeZone", activeZone.buttonId)
+        outState.putInt("activeZoneName", activeZone.nameId)
         outState.putString("activeGauge", activeGauge?.stationId)
         mapView?.let { widget ->
             outState.putBundle("nativeMapState", Bundle().apply { widget.onSaveInstanceState(this) })
@@ -295,8 +295,8 @@ class MapFragment : Fragment(R.layout.fragment_map) {
     private fun selectZone(view: View, zone: CampusZone, moveCamera: Boolean) {
         activeZone = zone
         activeGauge = null
-        if (moveCamera && view.findViewById<ChipGroup>(R.id.mapFilterGroup).checkedChipId == R.id.filterFlood) {
-            view.findViewById<ChipGroup>(R.id.mapFilterGroup).check(R.id.filterAll)
+        if (moveCamera && view.findViewById<RadioGroup>(R.id.mapFilterGroup).checkedRadioButtonId == R.id.filterFlood) {
+            view.findViewById<RadioGroup>(R.id.mapFilterGroup).check(R.id.filterAll)
         }
         updateSelection(view)
         if (moveCamera) map?.animateCamera(CameraUpdateFactory.newLatLngZoom(zone.position, 16.3))
@@ -305,40 +305,31 @@ class MapFragment : Fragment(R.layout.fragment_map) {
     private fun selectGauge(view: View, site: MonitoringSite, moveCamera: Boolean) {
         activeGauge = site
         if (moveCamera) {
-            view.findViewById<ChipGroup>(R.id.mapFilterGroup).check(R.id.filterFlood)
+            view.findViewById<RadioGroup>(R.id.mapFilterGroup).check(R.id.filterFlood)
             focusGauge(site)
         }
         updateSelection(view)
     }
 
-    private fun createZoneButtons(view: View) {
-        val row = view.findViewById<LinearLayout>(R.id.mapZoneChoices) ?: return
-        row.removeAllViews()
-        zoneButtons.clear()
-
-        val categoryGroup = view.findViewById<ChipGroup>(R.id.mapZoneCategoryGroup)
-        val selectedCategory = when (categoryGroup?.checkedChipId) {
+    private fun filteredZones(view: View): List<CampusZone> {
+        val category = when (view.findViewById<RadioGroup>(R.id.mapZoneCategoryGroup).checkedRadioButtonId) {
             R.id.filterZoneFaculties -> ZoneCategory.FACULTIES
             R.id.filterZoneColleges -> ZoneCategory.COLLEGES
             R.id.filterZoneLandmarks -> ZoneCategory.LANDMARKS
             else -> ZoneCategory.ALL
         }
+        return if (category == ZoneCategory.ALL) zones else zones.filter { it.category == category }
+    }
 
-        val filteredZones = if (selectedCategory == ZoneCategory.ALL) zones
-            else zones.filter { it.category == selectedCategory }
-
-        filteredZones.forEach { zone ->
-            val button = MaterialButton(requireContext()).apply {
-                id = zone.buttonId
-                text = getString(zone.nameId)
-                textSize = 12f
-                isAllCaps = false
-                cornerRadius = dp(10)
-                strokeWidth = dp(1)
-                strokeColor = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.line))
-                layoutParams = LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(5) }
-                setOnClickListener { selectZone(view, zone, moveCamera = true) }
-            }
+    private fun createZoneButtons(view: View) {
+        val row = view.findViewById<LinearLayout>(R.id.mapZoneChoices)
+        row.removeAllViews()
+        zoneButtons.clear()
+        filteredZones(view).forEach { zone ->
+            val button = layoutInflater.inflate(R.layout.item_map_station_button, row, false) as Button
+            button.id = zone.buttonId
+            button.setText(zone.nameId)
+            button.setOnClickListener { selectZone(view, zone, moveCamera = true) }
             zoneButtons[zone] = button
             row.addView(button)
         }
@@ -347,16 +338,9 @@ class MapFragment : Fragment(R.layout.fragment_map) {
     private fun createGaugeButtons(view: View) {
         val row = view.findViewById<LinearLayout>(R.id.mapGaugeChoices)
         MonitoringSite.entries.forEach { site ->
-            val button = MaterialButton(requireContext()).apply {
-                text = site.shortName
-                textSize = 12f
-                isAllCaps = false
-                cornerRadius = dp(10)
-                strokeWidth = dp(1)
-                strokeColor = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.line))
-                layoutParams = LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(5) }
-                setOnClickListener { selectGauge(view, site, moveCamera = true) }
-            }
+            val button = layoutInflater.inflate(R.layout.item_map_station_button, row, false) as Button
+            button.text = site.shortName
+            button.setOnClickListener { selectGauge(view, site, moveCamera = true) }
             gaugeButtons[site] = button
             row.addView(button)
         }
@@ -364,15 +348,15 @@ class MapFragment : Fragment(R.layout.fragment_map) {
 
     private fun updateSelection(view: View) {
         val context = requireContext()
-        val group = view.findViewById<ChipGroup>(R.id.mapFilterGroup)
-        val filter = when (group.checkedChipId) {
+        val group = view.findViewById<RadioGroup>(R.id.mapFilterGroup)
+        val filter = when (group.checkedRadioButtonId) {
             R.id.filterFlood -> R.string.filter_flood
             R.id.filterDrain -> R.string.filter_drain
             R.id.filterOther -> R.string.filter_other
             else -> R.string.map_all_hazards
         }
-        styleButton(view.findViewById(R.id.mapCampusCenter), group.checkedChipId != R.id.filterFlood)
-        styleButton(view.findViewById(R.id.mapRiverCenter), group.checkedChipId == R.id.filterFlood)
+        styleButton(view.findViewById(R.id.mapCampusCenter), group.checkedRadioButtonId != R.id.filterFlood)
+        styleButton(view.findViewById(R.id.mapRiverCenter), group.checkedRadioButtonId == R.id.filterFlood)
         zoneButtons.forEach { (zone, button) ->
             styleButton(button, activeGauge == null && zone == activeZone)
         }
@@ -414,14 +398,17 @@ class MapFragment : Fragment(R.layout.fragment_map) {
         }
     }
 
-    private fun styleButton(button: MaterialButton, selected: Boolean) {
+    private fun styleButton(button: Button, selected: Boolean) {
         val context = requireContext()
-        button.backgroundTintList = ColorStateList.valueOf(
-            ContextCompat.getColor(context, if (selected) R.color.navy else R.color.surface)
+        button.setBackgroundResource(
+            if (selected) R.drawable.bg_rounded_button else R.drawable.bg_outline_button
         )
+        button.backgroundTintList = if (selected) {
+            ColorStateList.valueOf(ContextCompat.getColor(context, R.color.navy))
+        } else null
         val foreground = ContextCompat.getColor(context, if (selected) R.color.white else R.color.ink)
         button.setTextColor(foreground)
-        button.iconTint = ColorStateList.valueOf(foreground)
+        button.compoundDrawableTintList = ColorStateList.valueOf(foreground)
         button.isSelected = selected
     }
 
@@ -450,22 +437,12 @@ class MapFragment : Fragment(R.layout.fragment_map) {
     private fun renderMarkers() {
         val ready = map ?: return
         val root = view ?: return
-        val filter = root.findViewById<ChipGroup>(R.id.mapFilterGroup).checkedChipId
+        val filter = root.findViewById<RadioGroup>(R.id.mapFilterGroup).checkedRadioButtonId
         ready.clear()
         targets.clear()
         val context = requireContext()
         if (filter != R.id.filterFlood) {
-            val categoryGroup = root.findViewById<ChipGroup>(R.id.mapZoneCategoryGroup)
-            val selectedCategory = when (categoryGroup?.checkedChipId) {
-                R.id.filterZoneFaculties -> ZoneCategory.FACULTIES
-                R.id.filterZoneColleges -> ZoneCategory.COLLEGES
-                R.id.filterZoneLandmarks -> ZoneCategory.LANDMARKS
-                else -> ZoneCategory.ALL
-            }
-            val filteredZones = if (selectedCategory == ZoneCategory.ALL) zones
-                else zones.filter { it.category == selectedCategory }
-
-            filteredZones.forEach { zone ->
+            filteredZones(root).forEach { zone ->
                 val marker = ready.addMarker(MarkerOptions()
                     .position(zone.position)
                     .title(getString(zone.nameId))

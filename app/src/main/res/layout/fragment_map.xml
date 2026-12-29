@@ -66,27 +66,23 @@
             android:gravity="center_vertical"
             android:layout_marginTop="7dp">
 
-            <com.google.android.material.button.MaterialButton
+            <androidx.appcompat.widget.AppCompatButton
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:id="@+id/mapCampusCenter"
                 android:text="@string/map_center_campus"
                 style="@style/Widget.AwasUM.OutlineButton"
-                app:icon="@drawable/ic_location"
-                app:iconSize="18dp"
-                app:iconGravity="textStart"
+                android:drawableStart="@drawable/ic_location"
                 android:layout_weight="1"
                 android:layout_marginEnd="7dp" />
 
-            <com.google.android.material.button.MaterialButton
+            <androidx.appcompat.widget.AppCompatButton
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:id="@+id/mapRiverCenter"
                 android:text="@string/map_center_rivers"
                 style="@style/Widget.AwasUM.OutlineButton"
-                app:icon="@drawable/ic_water"
-                app:iconSize="18dp"
-                app:iconGravity="textStart"
+                android:drawableStart="@drawable/ic_water"
                 android:layout_weight="1" />
 
         </LinearLayout>
@@ -137,7 +133,7 @@
                 android:clickable="true"
                 android:focusable="true" />
 
-            <com.google.android.material.button.MaterialButton
+            <androidx.appcompat.widget.AppCompatButton
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:id="@+id/mapZoomOut"
@@ -149,7 +145,7 @@
                 android:minWidth="0dp"
                 android:padding="0dp" />
 
-            <com.google.android.material.button.MaterialButton
+            <androidx.appcompat.widget.AppCompatButton
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:id="@+id/mapZoomIn"
@@ -186,53 +182,58 @@
             android:layout_marginTop="3dp"
             android:scrollbars="none">
 
-            <com.google.android.material.chip.ChipGroup
+            <RadioGroup
+                android:id="@+id/mapFilterGroup"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:id="@+id/mapFilterGroup"
-                app:singleSelection="true"
-                app:selectionRequired="true"
-                app:singleLine="true"
-                app:checkedChip="@id/filterAll"
-                app:chipSpacingHorizontal="6dp">
+                android:orientation="horizontal"
+                android:checkedButton="@id/filterAll">
 
-                <com.google.android.material.chip.Chip
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    style="@style/Widget.Material3.Chip.Filter"
+                <androidx.appcompat.widget.AppCompatRadioButton
                     android:id="@+id/filterAll"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:layout_marginEnd="4dp"
+                    android:paddingEnd="4dp"
                     android:text="@string/filter_all"
-                    android:checkable="true"
-                    android:checked="true" />
+                    android:textColor="@color/ink"
+                    android:textSize="14sp" />
 
-                <com.google.android.material.chip.Chip
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    style="@style/Widget.Material3.Chip.Filter"
+                <androidx.appcompat.widget.AppCompatRadioButton
                     android:id="@+id/filterFlood"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:layout_marginEnd="4dp"
+                    android:paddingEnd="4dp"
                     android:text="@string/filter_flood"
-                    android:checkable="true"
-                    android:checked="false" />
+                    android:textColor="@color/ink"
+                    android:textSize="14sp" />
 
-                <com.google.android.material.chip.Chip
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    style="@style/Widget.Material3.Chip.Filter"
+                <androidx.appcompat.widget.AppCompatRadioButton
                     android:id="@+id/filterDrain"
-                    android:text="@string/filter_drain"
-                    android:checkable="true"
-                    android:checked="false" />
-
-                <com.google.android.material.chip.Chip
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:id="@+id/filterOther"
-                    android:text="@string/filter_other"
-                    android:checkable="true"
-                    android:checked="false" />
+                    android:minHeight="48dp"
+                    android:layout_marginEnd="4dp"
+                    android:paddingEnd="4dp"
+                    android:text="@string/filter_drain"
+                    android:textColor="@color/ink"
+                    android:textSize="14sp" />
 
-            </com.google.android.material.chip.ChipGroup>
+                <androidx.appcompat.widget.AppCompatRadioButton
+                    android:id="@+id/filterOther"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:layout_marginEnd="4dp"
+                    android:paddingEnd="4dp"
+                    android:text="@string/filter_other"
+                    android:textColor="@color/ink"
+                    android:textSize="14sp" />
+
+            </RadioGroup>
 
         </HorizontalScrollView>
 
@@ -252,53 +253,58 @@
             android:layout_marginTop="3dp"
             android:scrollbars="none">
 
-            <com.google.android.material.chip.ChipGroup
+            <RadioGroup
+                android:id="@+id/mapZoneCategoryGroup"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:id="@+id/mapZoneCategoryGroup"
-                app:singleSelection="true"
-                app:selectionRequired="true"
-                app:singleLine="true"
-                app:checkedChip="@id/filterZoneAll"
-                app:chipSpacingHorizontal="6dp">
+                android:orientation="horizontal"
+                android:checkedButton="@id/filterZoneAll">
 
-                <com.google.android.material.chip.Chip
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    style="@style/Widget.Material3.Chip.Filter"
+                <androidx.appcompat.widget.AppCompatRadioButton
                     android:id="@+id/filterZoneAll"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:layout_marginEnd="4dp"
+                    android:paddingEnd="4dp"
                     android:text="@string/zone_cat_all"
-                    android:checkable="true"
-                    android:checked="true" />
+                    android:textColor="@color/ink"
+                    android:textSize="14sp" />
 
-                <com.google.android.material.chip.Chip
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    style="@style/Widget.Material3.Chip.Filter"
+                <androidx.appcompat.widget.AppCompatRadioButton
                     android:id="@+id/filterZoneFaculties"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:layout_marginEnd="4dp"
+                    android:paddingEnd="4dp"
                     android:text="@string/zone_cat_faculties"
-                    android:checkable="true"
-                    android:checked="false" />
+                    android:textColor="@color/ink"
+                    android:textSize="14sp" />
 
-                <com.google.android.material.chip.Chip
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    style="@style/Widget.Material3.Chip.Filter"
+                <androidx.appcompat.widget.AppCompatRadioButton
                     android:id="@+id/filterZoneColleges"
-                    android:text="@string/zone_cat_colleges"
-                    android:checkable="true"
-                    android:checked="false" />
-
-                <com.google.android.material.chip.Chip
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:id="@+id/filterZoneLandmarks"
-                    android:text="@string/zone_cat_landmarks"
-                    android:checkable="true"
-                    android:checked="false" />
+                    android:minHeight="48dp"
+                    android:layout_marginEnd="4dp"
+                    android:paddingEnd="4dp"
+                    android:text="@string/zone_cat_colleges"
+                    android:textColor="@color/ink"
+                    android:textSize="14sp" />
 
-            </com.google.android.material.chip.ChipGroup>
+                <androidx.appcompat.widget.AppCompatRadioButton
+                    android:id="@+id/filterZoneLandmarks"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:layout_marginEnd="4dp"
+                    android:paddingEnd="4dp"
+                    android:text="@string/zone_cat_landmarks"
+                    android:textColor="@color/ink"
+                    android:textSize="14sp" />
+
+            </RadioGroup>
 
         </HorizontalScrollView>
 
@@ -405,26 +411,22 @@
                 android:id="@+id/mapSelectionDetails"
                 android:layout_marginTop="5dp" />
 
-            <com.google.android.material.button.MaterialButton
+            <androidx.appcompat.widget.AppCompatButton
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:id="@+id/mapReportButton"
                 android:text="@string/map_report"
                 style="@style/Widget.AwasUM.OutlineButton"
-                app:icon="@drawable/ic_plus"
-                app:iconSize="18dp"
-                app:iconGravity="textStart"
+                android:drawableStart="@drawable/ic_plus"
                 android:layout_marginTop="9dp" />
 
-            <com.google.android.material.button.MaterialButton
+            <androidx.appcompat.widget.AppCompatButton
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:id="@+id/mapStationSource"
                 android:text="@string/gauge_source_graph"
                 style="@style/Widget.AwasUM.OutlineButton"
-                app:icon="@drawable/ic_arrow"
-                app:iconSize="18dp"
-                app:iconGravity="textStart"
+                android:drawableStart="@drawable/ic_arrow"
                 android:visibility="gone" />
 
         </LinearLayout>

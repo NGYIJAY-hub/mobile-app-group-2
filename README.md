@@ -17,18 +17,38 @@ The second command requires a running emulator or connected device.
 
 ## UI preview
 
-The six modules use a navy, gold and white institutional design in native Material XML layouts, with blue, teal and lavender informational accents, colour-coded status pills, and illustrations for current and forecast weather. Both marks sit directly on the continuous navy toolbar, using UM's official reverse-white logo and a white rendering of the published faculty mark.
+The six modules use a navy, gold and white institutional design in native Android XML layouts, with blue, teal and lavender informational accents, colour-coded status labels, and illustrations for current and forecast weather. Both marks sit directly on the continuous navy toolbar, using UM's official reverse-white logo and a white rendering of the published faculty mark.
 
 | Module | Preview behaviour |
 |---|---|
 | Dashboard | Current modeled weather, hourly rainfall, US AQI, PM2.5 and PM10, six-hour forecast, prototype rainfall indicator, national weather notices, JPS river levels and campus rainfall, and manual refresh. |
-| Alerts | Current METMalaysia national notices with affected areas and validity periods, severity guide, history state and device-local hazard and zone preferences. |
-| Campus map | Interactive MapLibre street map of UM with OpenStreetMap tiles, campus locations, nearby JPS river gauges, campus rainfall, hazard filters, and selectable markers. Report creation can prefill a selected location. |
+| Alerts | Current METMalaysia national notices with affected areas and validity periods, severity guide, history state and device-local hazard and zone preferences. The JPS alert integration includes a notification channel and an emergency dialog. |
+| Campus map | Interactive MapLibre street map of UM with OpenStreetMap tiles, campus locations grouped by category, nearby JPS river gauges, campus rainfall, hazard filters, and selectable markers. Report creation can prefill a selected location. |
 | Community reports | Category, location, description and photo fields. Keyword-based category suggestions and a validated local report review. |
 | Safety | Emergency contact dialer, flood, heavy rain and haze guides, official links and assembly-point/announcement state. |
 | Admin | Restricted workspace, report status overview and disabled management actions pending authentication. |
 
 Weather, air quality, national weather notices and JPS hydrology observations are connected to public feeds. Official Malaysian air-quality station readings, campus incident feeds and report submission are awaiting integration. Report photos and form details are used locally for preview.
+
+## WIA2007 UI scope
+
+| Course material | Where to find it in AwasUM |
+|---|---|
+| Lectures 3–4, layouts, views and widgets | `res/layout/` uses XML layout containers, text and image views, buttons and scrolling. `fragment_reports.xml` uses a `Spinner` with an `ArrayAdapter` and `EditText` fields. `fragment_map.xml` uses radio groups for hazard and campus location filters. `fragment_alerts.xml` uses switches and checkboxes. |
+| Lectures 5–6, fragments and navigation | `activity_main.xml` hosts the AppCompat `Toolbar`, `NavHostFragment` and `BottomNavigationView`. `app_nav_graph.xml` links the six screen fragments. A `Bundle` passes the selected campus location into the report form. |
+| Lecture 7, UI accessibility | The report form associates field labels with inputs, announces category validation errors and gives controls a 48 dp minimum touch target. The dashboard and map display textual status labels alongside colour. |
+| Lecture 8, data storage | Alerts saves hazard and zone preferences using `SharedPreferences`. |
+| Lecture 10, location | `MapFragment.kt` follows the lecture's `MapView` pattern for loading a map, handling its lifecycle, and responding to marker selections. The lecture demonstrates Google Maps SDK. AwasUM uses MapLibre with OpenStreetMap tiles for its campus map. |
+| Lecture 12, permissions | The manifest declares Internet access for the map and live feeds and notification permission for JPS alerts. The reporting screen opens Android's system picker for the selected photo. |
+
+The live feed clients and MapLibre are integrations behind the XML screens. For a UI walkthrough, start with `activity_main.xml`, `app_nav_graph.xml` and `fragment_reports.xml`, then trace the click listeners and report validation in `ReportFragment.kt`.
+
+### AI usage log entry for the UI scope review
+
+- **Tool** Codex.
+- **Prompt** “in refference to this, please ensure all the UI structure is within our knowledge scope.” The prompt included the WIA2007 lectures and group project brief.
+- **Use** Compared the existing UI to the lectures and refined the layouts and related event handlers. In particular, the report form now uses a spinner and standard text fields, and map filters use radio buttons.
+- **Verification** The build and emulator tests exercise app navigation, map-to-report prefilling, form validation and local alert preferences. The team should record its own walkthrough, testing and subsequent changes in the submission log.
 
 ### Branding and safety sources
 
@@ -49,7 +69,7 @@ Weather, air quality, national weather notices and JPS hydrology observations ar
 
 The public endpoints use HTTPS and require no API key for this non-commercial student project. Open-Meteo provides modeled conditions for the campus area. Hourly precipitation is the modeled total for the last completed hour; that value, when fresh, is passed to the inherited prototype rainfall thresholds. Actual campus flood status requires verified water levels and other evidence.
 
-The dashboard, alerts and map share an activity-scoped ViewModel. Weather, air quality and notices refresh every five minutes while these screens are visible. JPS hydrology refreshes every fifteen minutes, with manual refresh available on the dashboard. The Refresh button supports manual retries with a 15-second minimum interval. Times are shown in MYT. Failed refreshes preserve last-known readings for the current session with their freshness labelled. Missing readings display an em dash. River observations older than 60 minutes are marked stale. JPS water levels are elevations in metres above mean sea level. UM (F2) measures rainfall only, and determining actual campus inundation requires local evidence. The app requests Internet access only, and campus coordinates are fixed.
+The dashboard, alerts and map share an activity-scoped ViewModel. Weather, air quality and notices refresh every five minutes while these screens are visible. JPS hydrology refreshes every fifteen minutes, with manual refresh available on the dashboard. The Refresh button supports manual retries with a 15-second minimum interval. Times are shown in MYT. Failed refreshes preserve last-known readings for the current session with their freshness labelled. Missing readings display an em dash. River observations older than 60 minutes are marked stale. JPS water levels are elevations in metres above mean sea level. UM (F2) measures rainfall only, and determining actual campus inundation requires local evidence. Campus coordinates are fixed.
 
 ## Project structure
 

@@ -7,6 +7,7 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import androidx.appcompat.app.AlertDialog
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.navigation.NavController
@@ -14,7 +15,6 @@ import com.example.umdisasteralert.MainActivity
 import com.example.umdisasteralert.R
 import com.example.umdisasteralert.data.model.HydrologySnapshot
 import com.example.umdisasteralert.data.model.RiverSeverity
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 object DisasterAlertManager {
     const val CHANNEL_ID = "disaster_alerts"
@@ -110,7 +110,7 @@ object DisasterAlertManager {
         if (isDialogShowing) return
         isDialogShowing = true
 
-        MaterialAlertDialogBuilder(activity)
+        AlertDialog.Builder(activity)
             .setTitle(R.string.disaster_popup_title)
             .setMessage(activity.getString(R.string.disaster_popup_body, disasterType, location, details))
             .setCancelable(false)

@@ -8,10 +8,10 @@ import android.text.method.LinkMovementMethod
 import android.text.util.Linkify
 import android.view.View
 import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import com.example.umdisasteralert.R
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.snackbar.Snackbar
 
 class SafetyFragment : Fragment(R.layout.fragment_safety) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -24,7 +24,7 @@ class SafetyFragment : Fragment(R.layout.fragment_safety) {
             R.id.dialNational to "999"
         )
         contacts.forEach { (button, number) ->
-            view.findViewById<View>(button).setOnClickListener { openDialer(view, number) }
+            view.findViewById<View>(button).setOnClickListener { openDialer(number) }
         }
 
         val guides = mapOf(
@@ -34,7 +34,7 @@ class SafetyFragment : Fragment(R.layout.fragment_safety) {
         )
         guides.forEach { (button, content) ->
             view.findViewById<View>(button).setOnClickListener {
-                MaterialAlertDialogBuilder(requireContext())
+                AlertDialog.Builder(requireContext())
                     .setTitle(content.first)
                     .setMessage(content.second)
                     .setPositiveButton(R.string.dialog_close, null)
@@ -43,7 +43,7 @@ class SafetyFragment : Fragment(R.layout.fragment_safety) {
         }
 
         view.findViewById<View>(R.id.aboutButton).setOnClickListener {
-            val dialog = MaterialAlertDialogBuilder(requireContext())
+            val dialog = AlertDialog.Builder(requireContext())
                 .setTitle(R.string.safety_about)
                 .setMessage(R.string.safety_about_body)
                 .setPositiveButton(R.string.dialog_close, null)
@@ -55,11 +55,11 @@ class SafetyFragment : Fragment(R.layout.fragment_safety) {
         }
     }
 
-    private fun openDialer(view: View, number: String) {
+    private fun openDialer(number: String) {
         try {
             startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:$number")))
         } catch (_: ActivityNotFoundException) {
-            Snackbar.make(view, R.string.dial_unavailable, Snackbar.LENGTH_LONG).show()
+            Toast.makeText(requireContext(), R.string.dial_unavailable, Toast.LENGTH_LONG).show()
         }
     }
 }

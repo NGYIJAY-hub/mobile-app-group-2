@@ -1,14 +1,16 @@
 package com.example.umdisasteralert
 
 import android.view.View
+import androidx.appcompat.widget.Toolbar
 import androidx.test.core.app.ActivityScenario
 import androidx.test.espresso.Espresso.onView
+import androidx.test.espresso.action.ViewActions.click
 import androidx.test.espresso.assertion.ViewAssertions.matches
+import androidx.test.espresso.matcher.ViewMatchers.withContentDescription
 import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.google.android.material.appbar.MaterialToolbar
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -30,12 +32,13 @@ class NavigationTest {
             openModule(scenario, R.id.safetyFragment, R.string.safety_heading)
 
             scenario.onActivity { activity ->
-                val toolbar = activity.findViewById<MaterialToolbar>(R.id.toolbar)
+                val toolbar = activity.findViewById<Toolbar>(R.id.toolbar)
                 assertTrue(toolbar.menu.performIdentifierAction(R.id.openAdmin, 0))
             }
             onView(withText(R.string.admin_heading)).check(matches(isDisplayed()))
 
-            scenario.onActivity { activity -> activity.onBackPressedDispatcher.onBackPressed() }
+            onView(withContentDescription(androidx.appcompat.R.string.abc_action_bar_up_description))
+                .perform(click())
             onView(withText(R.string.safety_heading)).check(matches(isDisplayed()))
             openModule(scenario, R.id.dashboardFragment, R.string.dashboard_heading)
 

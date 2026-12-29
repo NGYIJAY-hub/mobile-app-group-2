@@ -1,13 +1,15 @@
 package com.example.umdisasteralert.dashboard
 
-import android.os.Bundle
 import android.content.res.ColorStateList
+import android.os.Bundle
 import android.view.View
+import android.widget.Button
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.core.view.isVisible
+import android.widget.Toast
 import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Lifecycle
@@ -24,8 +26,6 @@ import com.example.umdisasteralert.utils.EnvironmentPresentation
 import com.example.umdisasteralert.utils.HydrologyPresentation
 import com.example.umdisasteralert.viewmodel.EnvironmentState
 import com.example.umdisasteralert.viewmodel.EnvironmentViewModel
-import com.google.android.material.button.MaterialButton
-import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -53,7 +53,7 @@ class DashboardFragment : Fragment(R.layout.fragment_dashboard) {
         }
         view.findViewById<View>(R.id.dashboardRefresh).setOnClickListener {
             if (!environment.refresh(force = true)) {
-                Snackbar.make(view, R.string.refresh_recent, Snackbar.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), R.string.refresh_recent, Toast.LENGTH_SHORT).show()
             }
         }
 
@@ -77,7 +77,7 @@ class DashboardFragment : Fragment(R.layout.fragment_dashboard) {
         val airFresh = air != null && !state.airQuality.failed &&
             EnvironmentPresentation.isModelTimeFresh(air.validAtMillis, now, 3 * 3_600_000L)
 
-        view.findViewById<MaterialButton>(R.id.dashboardRefresh).apply {
+        view.findViewById<Button>(R.id.dashboardRefresh).apply {
             isEnabled = !state.refreshing
             setText(if (state.refreshing) R.string.dashboard_model_updating else R.string.refresh_data)
         }

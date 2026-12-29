@@ -2,9 +2,12 @@ package com.example.umdisasteralert
 
 import android.content.Context
 import android.view.View
-import android.widget.AutoCompleteTextView
 import android.widget.CompoundButton
+import android.widget.EditText
+import android.widget.RadioGroup
+import android.widget.Spinner
 import android.widget.TextView
+import androidx.appcompat.widget.Toolbar
 import androidx.test.core.app.ActivityScenario
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.assertion.ViewAssertions.matches
@@ -13,8 +16,6 @@ import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.google.android.material.appbar.MaterialToolbar
-import com.google.android.material.textfield.TextInputEditText
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -31,8 +32,13 @@ class UiPreviewTest {
             }
             onView(withText(R.string.map_heading)).check(matches(isDisplayed()))
             scenario.onActivity { activity ->
+                activity.findViewById<View>(R.id.filterZoneColleges).performClick()
+                assertEquals(null, activity.findViewById<View>(R.id.zoneDtc))
+                activity.findViewById<View>(R.id.filterZoneLandmarks).performClick()
                 activity.findViewById<View>(R.id.zoneDtc).performClick()
                 activity.findViewById<View>(R.id.filterFlood).performClick()
+                assertEquals(R.id.filterFlood,
+                    activity.findViewById<RadioGroup>(R.id.mapFilterGroup).checkedRadioButtonId)
                 assertEquals(activity.getString(R.string.zone_dtc),
                     activity.findViewById<TextView>(R.id.selectedZone).text.toString())
                 assertEquals(activity.getString(R.string.filter_flood),
@@ -43,11 +49,13 @@ class UiPreviewTest {
             onView(withId(R.id.reportLocation)).check(matches(withText(R.string.zone_dtc)))
 
             scenario.onActivity { activity ->
-                activity.findViewById<TextInputEditText>(R.id.reportDescription)
+                activity.findViewById<View>(R.id.reviewReportButton).performClick()
+                assertEquals(View.VISIBLE, activity.findViewById<View>(R.id.reportCategoryError).visibility)
+                activity.findViewById<EditText>(R.id.reportDescription)
                     .setText("Flooding near the road")
                 activity.findViewById<View>(R.id.suggestCategoryButton).performClick()
                 assertEquals(activity.getString(R.string.report_category_flooding),
-                    activity.findViewById<AutoCompleteTextView>(R.id.reportCategory).text.toString())
+                    activity.findViewById<Spinner>(R.id.reportCategory).selectedItem.toString())
                 activity.findViewById<View>(R.id.reviewReportButton).performClick()
             }
             onView(withText(R.string.report_preview_title))
@@ -73,7 +81,7 @@ class UiPreviewTest {
                 } finally {
                     switch.performClick()
                 }
-                val toolbar = activity.findViewById<MaterialToolbar>(R.id.toolbar)
+                val toolbar = activity.findViewById<Toolbar>(R.id.toolbar)
                 assertTrue(toolbar.menu.performIdentifierAction(R.id.openAdmin, 0))
             }
             onView(withText(R.string.admin_heading)).check(matches(isDisplayed()))

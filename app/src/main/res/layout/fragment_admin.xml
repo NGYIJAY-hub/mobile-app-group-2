@@ -117,19 +117,17 @@
                 android:layout_marginTop="10dp"
                 android:textColor="@color/hero_muted" />
 
-            <com.google.android.material.button.MaterialButton
+            <androidx.appcompat.widget.AppCompatButton
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:id="@+id/adminAccessButton"
                 android:text="@string/admin_access_details"
                 style="@style/Widget.AwasUM.PrimaryButton"
                 android:layout_marginTop="12dp"
-                app:icon="@drawable/ic_lock"
-                app:iconSize="20dp"
-                app:iconGravity="textStart"
-                app:backgroundTint="@color/gold"
+                android:drawableStart="@drawable/ic_lock"
+                android:backgroundTint="@color/gold"
                 android:textColor="@color/navy_deep"
-                app:iconTint="@color/navy_deep" />
+                android:drawableTint="@color/navy_deep" />
 
         </LinearLayout>
 
@@ -385,16 +383,14 @@
                 android:layout_marginTop="4dp"
                 android:gravity="center_vertical">
 
-                <com.google.android.material.button.MaterialButton
+                <androidx.appcompat.widget.AppCompatButton
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:id="@+id/adminVerify"
                     android:text="@string/admin_verify"
                     style="@style/Widget.AwasUM.PrimaryButton"
                     android:layout_marginTop="0dp"
-                    app:icon="@drawable/ic_check"
-                    app:iconSize="20dp"
-                    app:iconGravity="textStart"
+                    android:drawableStart="@drawable/ic_check"
                     android:layout_weight="1"
                     android:enabled="false" />
 
@@ -402,7 +398,7 @@
                     android:layout_width="8dp"
                     android:layout_height="1dp" />
 
-                <com.google.android.material.button.MaterialButton
+                <androidx.appcompat.widget.AppCompatButton
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:id="@+id/adminReject"
@@ -475,16 +471,14 @@
 
             </LinearLayout>
 
-            <com.google.android.material.button.MaterialButton
+            <androidx.appcompat.widget.AppCompatButton
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:id="@+id/adminAnnouncement"
                 android:text="@string/admin_announcement"
                 style="@style/Widget.AwasUM.OutlineButton"
                 android:layout_marginTop="9dp"
-                app:icon="@drawable/ic_edit"
-                app:iconSize="20dp"
-                app:iconGravity="textStart"
+                android:drawableStart="@drawable/ic_edit"
                 android:enabled="false" />
 
         </LinearLayout>
@@ -537,16 +531,14 @@
 
             </LinearLayout>
 
-            <com.google.android.material.button.MaterialButton
+            <androidx.appcompat.widget.AppCompatButton
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:id="@+id/adminSafetyContent"
                 android:text="@string/admin_safety"
                 style="@style/Widget.AwasUM.OutlineButton"
                 android:layout_marginTop="9dp"
-                app:icon="@drawable/ic_edit"
-                app:iconSize="20dp"
-                app:iconGravity="textStart"
+                android:drawableStart="@drawable/ic_edit"
                 android:enabled="false" />
 
         </LinearLayout>

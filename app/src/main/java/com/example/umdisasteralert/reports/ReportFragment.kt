@@ -3,21 +3,30 @@ package com.example.umdisasteralert.reports
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
+import android.widget.AdapterView
 import android.widget.ArrayAdapter
-import android.widget.AutoCompleteTextView
+import android.widget.EditText
 import android.widget.ImageView
+import android.widget.Spinner
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import com.example.umdisasteralert.R
 import com.example.umdisasteralert.logic.ReportClassifier
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.textfield.TextInputEditText
-import com.google.android.material.textfield.TextInputLayout
 
 class ReportFragment : Fragment(R.layout.fragment_reports) {
     private val classifier = ReportClassifier()
+    private val categoryLabels = listOf(
+        R.string.report_category_hint,
+        R.string.report_category_flooding,
+        R.string.report_category_drain,
+        R.string.report_category_haze,
+        R.string.report_category_rain,
+        R.string.report_category_litter,
+        R.string.report_category_other
+    )
     private var photoUri: Uri? = null
     private val choosePhoto = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         if (uri != null) {
@@ -28,24 +37,29 @@ class ReportFragment : Fragment(R.layout.fragment_reports) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        val category = view.findViewById<AutoCompleteTextView>(R.id.reportCategory)
-        val categories = listOf(
-            R.string.report_category_flooding,
-            R.string.report_category_drain,
-            R.string.report_category_haze,
-            R.string.report_category_rain,
-            R.string.report_category_litter,
-            R.string.report_category_other
-        ).map(::getString)
-        category.setAdapter(ArrayAdapter(requireContext(), android.R.layout.simple_dropdown_item_1line, categories))
-        category.setOnClickListener { category.showDropDown() }
+        val category = view.findViewById<Spinner>(R.id.reportCategory)
+        val categoryError = view.findViewById<TextView>(R.id.reportCategoryError)
+        val adapter = ArrayAdapter(
+            requireContext(),
+            android.R.layout.simple_spinner_item,
+            categoryLabels.map(::getString)
+        )
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        category.adapter = adapter
+        category.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>, item: View?, position: Int, id: Long) {
+                if (position > 0) categoryError.isVisible = false
+            }
+
+            override fun onNothingSelected(parent: AdapterView<*>) = Unit
+        }
 
         if (savedInstanceState != null) {
             photoUri = savedInstanceState.getString("photoUri")?.let(Uri::parse)
         } else {
             val location = arguments?.getString("initialLocation").orEmpty()
             if (location.isNotBlank()) {
-                view.findViewById<TextInputEditText>(R.id.reportLocation).setText(location)
+                view.findViewById<EditText>(R.id.reportLocation).setText(location)
             }
         }
         updatePhoto(view)
@@ -56,7 +70,7 @@ class ReportFragment : Fragment(R.layout.fragment_reports) {
             photoUri = null
             updatePhoto(view)
         }
-        view.findViewById<View>(R.id.reviewReportButton).setOnClickListener { reviewReport(view, categories) }
+        view.findViewById<View>(R.id.reviewReportButton).setOnClickListener { reviewReport(view) }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -65,7 +79,7 @@ class ReportFragment : Fragment(R.layout.fragment_reports) {
     }
 
     private fun suggestCategory(view: View) {
-        val description = view.findViewById<TextInputEditText>(R.id.reportDescription).text.toString().trim()
+        val description = view.findViewById<EditText>(R.id.reportDescription).text.toString().trim()
         val note = view.findViewById<TextView>(R.id.categorySuggestion)
         if (description.isEmpty()) {
             note.setText(R.string.report_suggestion_empty)
@@ -79,8 +93,8 @@ class ReportFragment : Fragment(R.layout.fragment_reports) {
             else -> R.string.report_category_other
         }
         val suggestion = getString(categoryId)
-        view.findViewById<AutoCompleteTextView>(R.id.reportCategory).setText(suggestion, false)
-        view.findViewById<TextInputLayout>(R.id.categoryField).error = null
+        view.findViewById<Spinner>(R.id.reportCategory).setSelection(categoryLabels.indexOf(categoryId))
+        view.findViewById<TextView>(R.id.reportCategoryError).isVisible = false
         note.text = getString(R.string.report_suggestion_result, suggestion)
     }
 
@@ -94,27 +108,24 @@ class ReportFragment : Fragment(R.layout.fragment_reports) {
         )
     }
 
-    private fun reviewReport(view: View, categories: List<String>) {
-        val category = view.findViewById<AutoCompleteTextView>(R.id.reportCategory).text.toString().trim()
-        val location = view.findViewById<TextInputEditText>(R.id.reportLocation).text.toString().trim()
-        val description = view.findViewById<TextInputEditText>(R.id.reportDescription).text.toString().trim()
-        val categoryValid = category in categories
-        val locationValid = location.isNotBlank()
-        val reportValid = classifier.isValidReport(description, location)
+    private fun reviewReport(view: View) {
+        val category = view.findViewById<Spinner>(R.id.reportCategory)
+        val locationField = view.findViewById<EditText>(R.id.reportLocation)
+        val descriptionField = view.findViewById<EditText>(R.id.reportDescription)
+        val location = locationField.text.toString().trim()
+        val description = descriptionField.text.toString().trim()
+        val categoryValid = category.selectedItemPosition in 1 until categoryLabels.size
 
-        view.findViewById<TextInputLayout>(R.id.categoryField).error =
-            if (categoryValid) null else getString(R.string.report_error_category)
-        view.findViewById<TextInputLayout>(R.id.locationField).error =
-            if (locationValid) null else getString(R.string.report_error_location)
-        view.findViewById<TextInputLayout>(R.id.descriptionField).error =
-            if (description.length >= 5) null else getString(R.string.report_error_description)
+        view.findViewById<TextView>(R.id.reportCategoryError).isVisible = !categoryValid
+        locationField.error = if (location.isNotBlank()) null else getString(R.string.report_error_location)
+        descriptionField.error = if (description.length >= 5) null else getString(R.string.report_error_description)
 
-        if (!categoryValid || !reportValid) return
+        if (!categoryValid || !classifier.isValidReport(description, location)) return
 
         val photo = getString(if (photoUri == null) R.string.report_photo_no else R.string.report_photo_yes)
-        MaterialAlertDialogBuilder(requireContext())
+        AlertDialog.Builder(requireContext())
             .setTitle(R.string.report_preview_title)
-            .setMessage(getString(R.string.report_preview_body, category, location, description, photo))
+            .setMessage(getString(R.string.report_preview_body, category.selectedItem.toString(), location, description, photo))
             .setPositiveButton(R.string.dialog_edit, null)
             .show()
     }
