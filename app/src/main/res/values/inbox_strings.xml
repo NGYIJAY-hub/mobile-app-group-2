@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inbox_refresh">Refresh</string>
+    <string name="inbox_more">Show more</string>
+    <string name="inbox_count">%1$d unread · %2$d total</string>
+    <string name="inbox_read">Read</string>
+    <string name="inbox_unread">Unread</string>
+    <string name="inbox_loading">Loading notifications…</string>
+    <string name="inbox_empty">No notifications yet.</string>
+    <string name="inbox_error">Could not load notifications. Tap Refresh to retry.</string>
+    <string name="inbox_session">Please sign in again to view notifications.</string>
+    <string name="inbox_save_error">Could not confirm read status. Tap Refresh to check.</string>
+    <string name="inbox_preferences">These preferences are saved on this device. Report updates appear in your alert history.</string>
+</resources>
