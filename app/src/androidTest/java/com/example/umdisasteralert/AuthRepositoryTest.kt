@@ -17,6 +17,12 @@ import org.junit.runner.RunWith
 import java.util.UUID
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import android.content.Context
+import android.content.ContextWrapper
+import androidx.test.platform.app.InstrumentationRegistry
+import com.example.umdisasteralert.data.repository.SessionRepository
+import org.junit.Assert.assertNull
+import java.io.File
 
 @RunWith(AndroidJUnit4::class)
 class AuthRepositoryTest {
@@ -141,5 +147,187 @@ class AuthRepositoryTest {
 
             assertEquals(400, e.statusCode)
         }
+        // Test 4: Session token refreshing
+    }
+
+    @Test
+    fun testSessionRefresh() = runBlocking {
+
+        val email = "student01@example.com"
+        val password = requestPassword(email)
+
+        val originalSession = AuthRepository.login(
+            email,
+            password
+        )
+
+        var activeSession = originalSession
+
+        try {
+            val refreshedSession =
+                AuthRepository.refreshSession(
+                    originalSession.refreshToken
+                )
+
+            activeSession = refreshedSession
+
+            assertEquals(
+                originalSession.userId,
+                refreshedSession.userId
+            )
+
+            assertEquals(
+                originalSession.email,
+                refreshedSession.email
+            )
+
+            assertEquals(
+                "user",
+                refreshedSession.role
+            )
+
+            assertTrue(
+                refreshedSession.accessToken.isNotBlank()
+            )
+
+            assertTrue(
+                refreshedSession.refreshToken.isNotBlank()
+            )
+
+            assertTrue(
+                refreshedSession.expiresIn > 0
+            )
+
+            assertFalse(refreshedSession.isAdmin)
+
+            println("Session refresh successful!")
+
+        } finally {
+            AuthRepository.logout(
+                activeSession.accessToken
+            )
+        }
+    }
+    // Test 5: Automatic session restoration
+
+    @Test
+    fun testAutomaticSessionRestore() = runBlocking {
+
+        val context = InstrumentationRegistry
+            .getInstrumentation()
+            .targetContext
+
+        val testDirectory = File(
+            context.cacheDir,
+            "restore_test_${UUID.randomUUID()}"
+        )
+
+        check(testDirectory.mkdirs())
+
+        val testContext = object : ContextWrapper(context) {
+
+            override fun getApplicationContext(): Context {
+                return this
+            }
+
+            override fun getNoBackupFilesDir(): File {
+                return testDirectory
+            }
+        }
+
+        val repository = SessionRepository(testContext)
+
+        val email = "student01@example.com"
+
+        try {
+
+            // Confirm there is no existing session
+
+            assertFalse(repository.hasSavedSession())
+
+            // Login using password
+
+            val password = requestPassword(email)
+
+            val originalSession = repository.login(
+                email,
+                password
+            )
+
+            var activeSession = originalSession
+
+            try {
+
+                // Confirm session was saved
+
+                assertTrue(repository.hasSavedSession())
+
+                // Create a fresh repository instance
+
+                val reopenedRepository =
+                    SessionRepository(testContext)
+
+                // Restore without entering password again
+
+                val restoredSession =
+                    reopenedRepository.restoreSession()
+
+                checkNotNull(restoredSession) {
+                    "Session restoration failed"
+                }
+
+                activeSession = restoredSession
+
+                // Verify user identity
+
+                assertEquals(
+                    originalSession.userId,
+                    restoredSession.userId
+                )
+
+                assertEquals(
+                    email,
+                    restoredSession.email
+                )
+
+                assertEquals(
+                    "user",
+                    restoredSession.role
+                )
+
+                assertFalse(restoredSession.isAdmin)
+
+                assertTrue(
+                    restoredSession.accessToken.isNotBlank()
+                )
+
+                assertTrue(
+                    reopenedRepository.hasSavedSession()
+                )
+
+            } finally {
+
+                // Logout and remove saved session
+
+                repository.logout(
+                    activeSession.accessToken
+                )
+            }
+
+            // Verify logout
+
+            assertFalse(repository.hasSavedSession())
+
+            assertNull(repository.restoreSession())
+
+            println("Session restoration successful!")
+            println("Logout and session removal successful!")
+
+        } finally {
+
+            testDirectory.deleteRecursively()
+        }
+
+        Unit
     }
 }

@@ -106,6 +106,57 @@ object AuthRepository {
         return role
     }
 
+    // Renew an existing authentication session
+
+    suspend fun refreshSession(
+        refreshToken: String,
+        onTokenRefreshed: suspend (String) -> Unit = {}
+    ): AuthSession {
+
+        require(refreshToken.isNotBlank()) {
+            "Refresh token cannot be empty"
+        }
+
+        val requestBody = JSONObject()
+            .put("refresh_token", refreshToken)
+
+        val response = SupabaseClient.post(
+            endpoint = "/auth/v1/token?grant_type=refresh_token",
+            jsonBody = requestBody.toString()
+        )
+
+        val result = JSONObject(response)
+
+        val user = result.getJSONObject("user")
+
+        val userId = user.getString("id")
+
+        val email = user.getString("email")
+
+        val newAccessToken =
+            result.getString("access_token")
+
+        val newRefreshToken =
+            result.getString("refresh_token")
+            onTokenRefreshed(newRefreshToken)
+
+        val expiresIn =
+            result.getLong("expires_in")
+
+        val role = getUserRole(
+            userId,
+            newAccessToken
+        )
+
+        return AuthSession(
+            userId = userId,
+            email = email,
+            accessToken = newAccessToken,
+            refreshToken = newRefreshToken,
+            expiresIn = expiresIn,
+            role = role
+        )
+    }
     // Logout from the current session
 
     suspend fun logout(accessToken: String) {
@@ -117,3 +168,4 @@ object AuthRepository {
         )
     }
 }
+
