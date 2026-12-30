@@ -19,7 +19,14 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.example.umdisasteralert.R
-import com.example.umdisasteralert.data.local.ReportDatabase
+import com.example.umdisasteralert.CurrentSession
+import com.example.umdisasteralert.data.local.ReportSummary
+import com.example.umdisasteralert.data.repository.CloudReportRepository
+import com.example.umdisasteralert.data.repository.ReportPhotoRepository
+import com.example.umdisasteralert.data.remote.SupabaseException
+import kotlinx.coroutines.CancellationException
+import java.text.SimpleDateFormat
+import java.util.Locale
 import com.example.umdisasteralert.data.local.ReportEntity
 import com.example.umdisasteralert.logic.ReportClassifier
 import kotlinx.coroutines.Dispatchers
@@ -52,7 +59,7 @@ class ReportFragment : Fragment(R.layout.fragment_reports) {
         val category = view.findViewById<Spinner>(R.id.reportCategory)
         val categoryError = view.findViewById<TextView>(R.id.reportCategoryError)
         val labels = listOf(getString(R.string.report_category_hint)) +
-            ReportCategory.entries.map { getString(it.label) }
+                ReportCategory.entries.map { getString(it.label) }
         category.adapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_item, labels).apply {
             setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         }
@@ -88,7 +95,7 @@ class ReportFragment : Fragment(R.layout.fragment_reports) {
             updatePhoto(view)
         }
         view.findViewById<View>(R.id.reviewReportButton).setOnClickListener { reviewReport(view) }
-        loadHistory(view, lookForSavedDraft = true)
+        loadHistory(view)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -172,21 +179,52 @@ class ReportFragment : Fragment(R.layout.fragment_reports) {
             .show()
     }
 
+    private var historyJob: Job? = null
+    private var detailJob: Job? = null
+
     private fun saveReport(view: View, report: ReportEntity) {
         if (saving) return
-        val context = requireContext().applicationContext
+        val session = CurrentSession.session ?: return
         setSaving(view, true)
         viewLifecycleOwner.lifecycleScope.launch {
-            val saved = withContext(Dispatchers.IO) {
-                runCatching { ReportDatabase.getInstance(context).reports().insert(report) }
-            }
-            setSaving(view, false)
-            if (saved.isSuccess) {
+            var stored = false
+            try {
+                val token = session.accessToken
+                // A previous request may have succeeded before a timeout or rotation.
+                val existing = CloudReportRepository.getReportById(report.id, token)
+                if (existing == null) {
+                    CloudReportRepository.submitReport(report, token)
+                } else if (existing.userId != session.userId ||
+                    existing.category != report.category ||
+                    existing.location != report.location ||
+                    existing.description != report.description) {
+                    AlertDialog.Builder(requireContext())
+                        .setTitle("This draft was already submitted")
+                        .setMessage("The saved report differs from these edits. Keep the edits as a new draft?")
+                        .setPositiveButton("New draft") { _, _ -> draftId = UUID.randomUUID().toString() }
+                        .setNegativeButton("Cancel", null).show()
+                    return@launch
+                }
+                stored = true
+                report.photo?.let {
+                    ReportPhotoRepository.uploadReportPhoto(report.id, it, session)
+                }
                 clearDraft(view)
-                loadHistory(view)
-                Toast.makeText(requireContext(), R.string.report_saved, Toast.LENGTH_SHORT).show()
-            } else {
-                Toast.makeText(requireContext(), R.string.report_save_error, Toast.LENGTH_LONG).show()
+                Toast.makeText(requireContext(), "Report submitted to AwasUM.", Toast.LENGTH_SHORT).show()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                val message = when {
+                    stored -> "The report is saved. Photo upload could not be confirmed. Retry with the same photo."
+                    e is SupabaseException && e.statusCode == 401 -> "Session expired. Sign in again."
+                    else -> "Submission unconfirmed. Check your connection and retry this draft."
+                }
+                Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show()
+            } finally {
+                if (this@ReportFragment.view === view && isAdded) {
+                    setSaving(view, false)
+                    if (stored) loadHistory(view)
+                }
             }
         }
     }
@@ -214,31 +252,55 @@ class ReportFragment : Fragment(R.layout.fragment_reports) {
         updatePhoto(view)
     }
 
-    private fun loadHistory(view: View, lookForSavedDraft: Boolean = false) {
-        val context = requireContext().applicationContext
-        viewLifecycleOwner.lifecycleScope.launch {
-            val result = withContext(Dispatchers.IO) {
-                runCatching { ReportDatabase.getInstance(context).reports().listReports() }
-            }
-            result.onSuccess { reports ->
-                if (lookForSavedDraft && reports.any { it.id == draftId }) clearDraft(view)
-                showReportRows(view, reports, R.string.report_history_empty, ::showReport)
-            }.onFailure {
+    // Postgres timestamps include a zone and may include fractional seconds.
+    private fun timestamp(value: String): Long {
+        val normalized = value.replace(Regex("""[.][0-9]+"""), "")
+            .replace("Z", "+0000").replace(Regex("""([+-][0-9]{2}):([0-9]{2})$"""), "$1$2")
+        return checkNotNull(SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssZ", Locale.US)
+            .apply { isLenient = false }.parse(normalized)).time
+    }
+
+    private fun loadHistory(view: View) {
+        val session = CurrentSession.session ?: return
+        historyJob?.cancel()
+        historyJob = viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val rows = CloudReportRepository.getMyReports(session)
+                    .filter { it.userId == session.userId }
+                    .map { ReportSummary(it.id, it.category, it.location, it.status, timestamp(it.createdAt)) }
+                if (CurrentSession.session !== session) return@launch
+                showReportRows(view, rows, R.string.report_history_empty, ::showReport)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
                 showReportRows(view, emptyList(), R.string.reports_load_error, ::showReport)
             }
         }
     }
 
     private fun showReport(id: String) {
-        val context = requireContext().applicationContext
-        viewLifecycleOwner.lifecycleScope.launch {
-            val report = withContext(Dispatchers.IO) {
-                runCatching { ReportDatabase.getInstance(context).reports().findReport(id) }.getOrNull()
-            }
-            if (report == null) {
-                Toast.makeText(requireContext(), R.string.report_detail_error, Toast.LENGTH_LONG).show()
-            } else {
+        val session = CurrentSession.session ?: return
+        detailJob?.cancel()
+        detailJob = viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val row = checkNotNull(CloudReportRepository.getReportById(id, session.accessToken))
+                check(row.userId == session.userId)
+                val evidence = try {
+                    ReportPhotoRepository.downloadReportPhoto(id, session)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Toast.makeText(requireContext(), "Could not load the photo.", Toast.LENGTH_LONG).show()
+                    null
+                }
+                if (CurrentSession.session !== session || !isResumed) return@launch
+                val report = ReportEntity(row.id, row.category, row.location, row.description,
+                    evidence, row.status, timestamp(row.createdAt), null)
                 reportDetailsDialog(report).setPositiveButton(R.string.dialog_close, null).show()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Toast.makeText(requireContext(), R.string.report_detail_error, Toast.LENGTH_LONG).show()
             }
         }
     }
@@ -247,3 +309,5 @@ class ReportFragment : Fragment(R.layout.fragment_reports) {
         const val LOCATION_RESULT = "reportLocationSelected"
     }
 }
+
+

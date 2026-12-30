@@ -11,7 +11,17 @@ internal enum class ReportCategory(val label: Int) {
     OTHER(R.string.report_category_other);
 
     companion object {
-        fun labelFor(value: String): Int = entries.firstOrNull { it.name == value }?.label ?: OTHER.label
+        fun labelFor(value: String): Int {
+
+            val category = when (value.trim().uppercase()) {
+                "FLOOD" -> "FLOODING"
+                else -> value.trim().uppercase()
+            }
+
+            return entries.firstOrNull {
+                it.name == category
+            }?.label ?: OTHER.label
+        }
     }
 }
 
