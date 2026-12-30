@@ -140,7 +140,133 @@ object SupabaseClient {
 
         return execute(request)
     }
+    // Maximum permitted evidence photo size (1 MB)
 
+    private const val MAX_PHOTO_SIZE = 1024 * 1024
+
+    // Validate the evidence photo storage path
+
+    private fun validatePhotoPath(storagePath: String) {
+
+        val parts = storagePath.split("/")
+
+        require(parts.size == 3) {
+            "Invalid photo storage path"
+        }
+
+        val userId = java.util.UUID.fromString(parts[0])
+        val reportId = java.util.UUID.fromString(parts[1])
+
+        require(
+            storagePath == "$userId/$reportId/evidence.jpg"
+        ) {
+            "Invalid evidence photo path"
+        }
+    }
+
+    // Upload a JPEG photo to Supabase Storage
+
+    suspend fun uploadPhoto(
+        storagePath: String,
+        photo: ByteArray,
+        accessToken: String
+    ): String {
+
+        require(accessToken.isNotBlank()) {
+            "Authentication is required"
+        }
+
+        validatePhotoPath(storagePath)
+
+        require(photo.isNotEmpty()) {
+            "Photo cannot be empty"
+        }
+
+        require(photo.size <= MAX_PHOTO_SIZE) {
+            "Photo exceeds the 1 MB size limit"
+        }
+
+        // Check JPEG file signature
+
+        require(
+            photo.size >= 3 &&
+                    photo[0] == 0xFF.toByte() &&
+                    photo[1] == 0xD8.toByte() &&
+                    photo[2] == 0xFF.toByte()
+        ) {
+            "Only JPEG photos are supported"
+        }
+
+        val imageType = "image/jpeg".toMediaType()
+
+        val request = createRequest(
+            endpoint = "/storage/v1/object/report-photos/$storagePath",
+            accessToken = accessToken
+        )
+            .header("x-upsert", "false")
+            .post(photo.toRequestBody(imageType))
+            .build()
+
+        execute(request)
+
+        return storagePath
+    }
+
+    // Download a photo from private Supabase Storage
+
+    suspend fun downloadPhoto(
+        storagePath: String,
+        accessToken: String
+    ): ByteArray = withContext(Dispatchers.IO) {
+
+        require(accessToken.isNotBlank()) {
+            "Authentication is required"
+        }
+
+        validatePhotoPath(storagePath)
+
+        val request = createRequest(
+            endpoint = "/storage/v1/object/authenticated/" +
+                    "report-photos/$storagePath",
+            accessToken = accessToken
+        )
+            .header("Accept", "image/jpeg")
+            .get()
+            .build()
+
+        client.newCall(request).execute().use { response ->
+
+            if (!response.isSuccessful) {
+                throw SupabaseException(response.code)
+            }
+
+            val body = response.body
+                ?: throw IOException("Photo response is empty")
+
+            if (body.contentLength() > MAX_PHOTO_SIZE) {
+                throw IOException("Photo exceeds size limit")
+            }
+
+            val source = body.source()
+
+            if (source.request(MAX_PHOTO_SIZE.toLong() + 1)) {
+                throw IOException("Photo exceeds size limit")
+            }
+
+            val photo = source.readByteArray()
+
+            if (
+                photo.size < 3 ||
+                photo[0] != 0xFF.toByte() ||
+                photo[1] != 0xD8.toByte() ||
+                photo[2] != 0xFF.toByte()
+            ) {
+                throw IOException("Invalid JPEG photo")
+            }
+
+            photo
+        }
+    }
     // Test Supabase connectivity
 
     suspend fun testConnection(): Boolean {
