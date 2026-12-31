@@ -17,6 +17,8 @@ class SafetyFragment : Fragment(R.layout.fragment_safety) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        CampusGuides(this, false).bind(view.findViewById(R.id.campusGuides))
+
         val contacts = mapOf(
             R.id.securityDialButton to "0379677777",
             R.id.dialSecurity24 to "0379677070",
