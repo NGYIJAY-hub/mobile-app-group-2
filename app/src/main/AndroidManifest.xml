@@ -29,6 +29,11 @@
 
         </activity>
 
+        <activity
+            android:name=".RegistrationActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
         <!-- Main application dashboard -->
         <activity
             android:name=".MainActivity"

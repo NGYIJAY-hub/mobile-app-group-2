@@ -185,6 +185,16 @@
                     app:backgroundTint="@color/navy"
                     app:cornerRadius="14dp" />
 
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/createStudentAccount"
+                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/create_student_account"
+                    android:textAllCaps="false"
+                    android:textColor="@color/navy" />
+
                 <!-- Loading indicator -->
 
                 <ProgressBar

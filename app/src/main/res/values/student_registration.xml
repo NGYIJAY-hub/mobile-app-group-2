@@ -1,0 +1,22 @@
+<resources>
+    <string name="create_student_account">Create account</string>
+    <string-array name="student_faculties">
+        <item>Select faculty or centre</item>
+        <item>Arts and Social Sciences</item>
+        <item>Built Environment</item>
+        <item>Business and Economics</item>
+        <item>Computer Science and Information Technology</item>
+        <item>Creative Arts</item>
+        <item>Dentistry</item>
+        <item>Education</item>
+        <item>Engineering</item>
+        <item>Languages and Linguistics</item>
+        <item>Law</item>
+        <item>Medicine</item>
+        <item>Pharmacy</item>
+        <item>Science</item>
+        <item>Academy of Islamic Studies</item>
+        <item>Academy of Malay Studies</item>
+        <item>Other faculty, academy or centre</item>
+    </string-array>
+</resources>
