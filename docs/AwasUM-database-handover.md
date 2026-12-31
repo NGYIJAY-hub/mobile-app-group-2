@@ -1,6 +1,6 @@
 # AwasUM database integration
 
-Team setup and verification record · 31 December 2026  
+Team setup and verification record · 31 December 2026
 Android project `mobile-app-group-2` · Branch `feature/database` · Last verified local commit `9f8aa74`
 
 ## Start here

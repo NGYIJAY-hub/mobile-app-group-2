@@ -161,4 +161,3 @@ class AdminFragment : Fragment(R.layout.fragment_admin) {
         }
     }
 }
-

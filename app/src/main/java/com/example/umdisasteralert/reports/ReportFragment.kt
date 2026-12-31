@@ -309,5 +309,3 @@ class ReportFragment : Fragment(R.layout.fragment_reports) {
         const val LOCATION_RESULT = "reportLocationSelected"
     }
 }
-
-
