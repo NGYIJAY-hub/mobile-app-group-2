@@ -43,6 +43,7 @@ class AdminFragment : Fragment(R.layout.fragment_admin) {
             view.visibility = View.GONE
             return
         }
+        com.example.umdisasteralert.alerts.CampusAnnouncements(this, true).bind(view.findViewById(R.id.adminAnnouncement))
         view.findViewById<View>(R.id.adminAccessButton).setOnClickListener {
             AlertDialog.Builder(requireContext())
                 .setTitle(R.string.admin_access_details)

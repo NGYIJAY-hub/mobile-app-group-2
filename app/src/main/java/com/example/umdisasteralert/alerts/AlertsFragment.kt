@@ -36,6 +36,7 @@ class AlertsFragment : Fragment(R.layout.fragment_alerts) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         bindInbox(view)
+        CampusAnnouncements(this, false).bind(view.findViewById(R.id.campusAnnouncements))
         val preferences = requireContext().getSharedPreferences("alert_preferences", Context.MODE_PRIVATE)
         val controls = mapOf(
             R.id.prefFlood to "flooding",
