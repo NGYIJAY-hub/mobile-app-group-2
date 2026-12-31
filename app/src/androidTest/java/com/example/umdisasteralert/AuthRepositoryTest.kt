@@ -35,7 +35,7 @@ class AuthRepositoryTest {
         var password: String? = null
 
         val scenario =
-            ActivityScenario.launch(MainActivity::class.java)
+            ActivityScenario.launch(TestPasswordActivity::class.java)
 
         try {
             scenario.onActivity { activity ->
