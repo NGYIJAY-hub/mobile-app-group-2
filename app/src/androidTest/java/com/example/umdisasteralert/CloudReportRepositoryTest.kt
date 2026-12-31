@@ -34,7 +34,7 @@ class CloudReportRepositoryTest {
         var password: String? = null
 
         val scenario =
-            ActivityScenario.launch(LoginActivity::class.java)
+            ActivityScenario.launch(TestPasswordActivity::class.java)
 
         try {
 
@@ -117,8 +117,8 @@ class CloudReportRepositoryTest {
             val report = ReportEntity(
                 reportId,
                 "OTHER",
-                "TEST - FSKTM Building",
-                "TEST ONLY - Automated cloud reporting integration test. No actual incident.",
+                "TEST - Cloud reporting",
+                "TEST ONLY - Cloud reporting ($reportId). No actual incident.",
                 null,
                 "PENDING",
                 System.currentTimeMillis(),
@@ -326,39 +326,38 @@ class CloudReportRepositoryTest {
             requestPassword(studentEmail)
         )
 
-        val reportId: String
+        val reportId = UUID.randomUUID().toString()
 
         try {
-
             assertEquals("user", studentSession.role)
+            assertFalse(studentSession.isAdmin)
 
-            // Retrieve our previously submitted test report
-
-            val reports = CloudReportRepository.getMyReports(
-                studentSession
+            // Each photo run owns a new report, independent of previous runs.
+            val report = ReportEntity(
+                reportId,
+                "OTHER",
+                "TEST - Photo upload",
+                "TEST ONLY - Evidence upload ($reportId). No actual incident.",
+                null,
+                "PENDING",
+                System.currentTimeMillis(),
+                null
             )
-
+            val submittedId = CloudReportRepository.submitReport(
+                report,
+                studentSession.accessToken
+            )
+            assertEquals(reportId, submittedId)
             val testReport = checkNotNull(
-                reports.singleOrNull {
-
-                    it.location == "TEST - FSKTM Building" &&
-                            it.category == "OTHER" &&
-                            it.status == "PENDING" &&
-                            it.description ==
-                            "TEST ONLY - Automated cloud reporting integration test. No actual incident."
-                }
-            ) {
-                "Expected exactly one matching pending test report"
-            }
-
-            reportId = testReport.id
-
-            assertEquals(
-                studentSession.userId,
-                testReport.userId
-            )
-
-            println("Test report located successfully")
+                CloudReportRepository.getReportById(reportId, studentSession.accessToken)
+            ) { "New photo test report could not be retrieved" }
+            assertEquals(reportId, testReport.id)
+            assertEquals(studentSession.userId, testReport.userId)
+            assertEquals(report.category, testReport.category)
+            assertEquals(report.location, testReport.location)
+            assertEquals(report.description, testReport.description)
+            assertEquals("PENDING", testReport.status)
+            assertFalse(ReportPhotoRepository.hasReportPhoto(reportId, studentSession))
 
             // Upload evidence photo
 
