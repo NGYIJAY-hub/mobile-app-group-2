@@ -88,8 +88,11 @@ object DisasterAlertManager {
 
     fun checkAndTriggerAlerts(context: Context, snapshot: HydrologySnapshot?) {
         if (snapshot == null) return
+        val prefs = context.getSharedPreferences("alert_preferences", Context.MODE_PRIVATE)
         val elevatedReading = snapshot.rivers.firstOrNull {
-            it.severity == RiverSeverity.DANGER || it.severity == RiverSeverity.WARNING || it.severity == RiverSeverity.ALERT
+            val key = if (it.site.rainfallOnly) "heavy_rain" else "flooding"
+            prefs.getBoolean(key, true) &&
+                (it.severity == RiverSeverity.DANGER || it.severity == RiverSeverity.WARNING || it.severity == RiverSeverity.ALERT)
         }
         if (elevatedReading != null) {
             val severityLabel = elevatedReading.severity?.name ?: "ELEVATED"
