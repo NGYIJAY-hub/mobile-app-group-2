@@ -19,10 +19,6 @@ import java.text.SimpleDateFormat
 import java.util.Locale
 import java.util.TimeZone
 
-/**
- * Public, keyless feeds for non-commercial use. The point is the approximate UM campus centre,
- * rather than the device's location, and readings are model estimates for that geographic grid.
- */
 class EnvironmentalRepository {
     suspend fun getWeather(): WeatherSnapshot = withContext(Dispatchers.IO) {
         parseWeather(JSONObject(request(WEATHER_URL)))
@@ -92,7 +88,6 @@ class EnvironmentalRepository {
                 }.sortedBy { it.validAtMillis }
             }
 
-            // Open-Meteo hourly precipitation is the total for the preceding hour.
             val completedHour = rows.lastOrNull { it.validAtMillis <= validAt }
                 ?.takeIf { validAt - it.validAtMillis < 3_600_000L }
 
@@ -133,7 +128,6 @@ class EnvironmentalRepository {
                     ?: throw JSONException("Invalid warning record")
                 val from = parseMalaysiaTime(item.optString("valid_from"))
                 val to = parseMalaysiaTime(item.optString("valid_to"))
-                // The feed also contains "No Advisory" records with null validity dates.
                 val heading = item.optString("heading_en").ifBlank {
                     item.optString("heading_bm")
                 }

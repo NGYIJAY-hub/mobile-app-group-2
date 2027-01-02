@@ -29,3 +29,10 @@ This log records Codex assistance visible in the AwasUM project conversation. Ad
 - **Prompts** “can i get screenshots of the full reporting flow, from choosing a location and adding a photo to admin verification and the updated status in Reports?” and “help”, following the team’s presentation and report allocation and the attached WIA2007 brief.
 - **Use** Created a synthetic evidence image and captured nine screenshots of the actual Android emulator. Prepared a presentation and report planning outline, a requirements cross-reference and proposed test methods.
 - **Available verification** The screenshots show the simulated DTC report moving from Pending verification to Verified on one installation. Enter actual audience feedback and team-run test results if these materials are used in the assessment.
+
+## Course-aligned code cleanup
+
+- **Tool** Codex.
+- **Prompt** “can u ensure the code are aligned with what we have learnt and remove any comments and make it look like its student-level-made”
+- **Use** Compared the app’s widgets, navigation and storage with WIA2007 Lectures 4–6 and 8–9. Rewrote the Reports spinner setup, map location handoff and preference saving as direct steps, and removed routine comments from the app source, tests and build settings.
+- **Verification** Compared the active backup rules and Gradle settings before and after the cleanup. The debug app built successfully, and six unit tests and eleven Android emulator tests passed. The suites cover navigation, saved preferences and same-device report review. Add the team’s own walkthrough and any subsequent edits.

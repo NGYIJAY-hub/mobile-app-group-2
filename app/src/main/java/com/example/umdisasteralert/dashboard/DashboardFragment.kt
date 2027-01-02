@@ -192,7 +192,6 @@ class DashboardFragment : Fragment(R.layout.fragment_dashboard) {
     }
 
     private fun renderRisk(view: View, rainfall: Double?, weatherFresh: Boolean, hasWeather: Boolean) {
-        // Reuse the existing threshold calculation only on the actual completed model hour.
         val level = rainfall?.takeIf { weatherFresh }?.let(rainRisk::calculateRisk)
         val riskLabels = mapOf(
             RiskLevel.LOW to (R.id.riskLow to R.string.risk_low),

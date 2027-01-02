@@ -11,10 +11,6 @@ import java.text.SimpleDateFormat
 import java.util.Locale
 import java.util.TimeZone
 
-/**
- * Translates the public map's station feed. The portal publishes the water-level severity
- * and sensor status; the app does not invent a flood threshold or infer flooded campus routes.
- */
 object HydrologyParser {
     fun parse(records: JSONArray): HydrologySnapshot {
         val stationById = MonitoringSite.entries.associateBy { it.stationId }

@@ -30,8 +30,6 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT))
         setContentView(R.layout.activity_main)
 
-        // Display the original faculty mark in reverse white over the navy bar.
-        // Its white paper background becomes transparent without changing the artwork file.
         findViewById<ImageView>(R.id.headerFacultyLogo).colorFilter = ColorMatrixColorFilter(
             floatArrayOf(
                 0f, 0f, 0f, 0f, 255f,

@@ -53,9 +53,9 @@ class ReportFragment : Fragment(R.layout.fragment_reports) {
         val categoryError = view.findViewById<TextView>(R.id.reportCategoryError)
         val labels = listOf(getString(R.string.report_category_hint)) +
             ReportCategory.entries.map { getString(it.label) }
-        category.adapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_item, labels).apply {
-            setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        }
+        val categoryAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_item, labels)
+        categoryAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        category.adapter = categoryAdapter
         category.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>, item: View?, position: Int, id: Long) {
                 if (position > 0) categoryError.isVisible = false
@@ -73,12 +73,16 @@ class ReportFragment : Fragment(R.layout.fragment_reports) {
             location.error = null
         }
         view.findViewById<View>(R.id.chooseReportLocationButton).setOnClickListener {
-            val arguments = Bundle().apply { putBoolean("pickReportLocation", true) }
-            findNavController().navigate(R.id.mapFragment, arguments)
+            val mapArguments = Bundle()
+            mapArguments.putBoolean("pickReportLocation", true)
+            findNavController().navigate(R.id.mapFragment, mapArguments)
         }
 
         updatePhoto(view)
-        photoUri?.takeIf { photo == null }?.let { preparePhoto(view, it) }
+        val savedPhotoUri = photoUri
+        if (photo == null && savedPhotoUri != null) {
+            preparePhoto(view, savedPhotoUri)
+        }
         view.findViewById<View>(R.id.suggestCategoryButton).setOnClickListener { suggestCategory(view) }
         view.findViewById<View>(R.id.choosePhotoButton).setOnClickListener { choosePhoto.launch("image/*") }
         view.findViewById<View>(R.id.removePhotoButton).setOnClickListener {

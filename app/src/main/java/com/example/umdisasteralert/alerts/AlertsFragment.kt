@@ -30,11 +30,13 @@ class AlertsFragment : Fragment(R.layout.fragment_alerts) {
             R.id.prefDtc to "dtc"
         )
 
-        controls.forEach { (id, key) ->
+        for ((id, key) in controls) {
             val control = view.findViewById<CompoundButton>(id)
             control.isChecked = preferences.getBoolean(key, true)
             control.setOnCheckedChangeListener { _, enabled ->
-                preferences.edit().putBoolean(key, enabled).apply()
+                val editor = preferences.edit()
+                editor.putBoolean(key, enabled)
+                editor.apply()
             }
         }
 

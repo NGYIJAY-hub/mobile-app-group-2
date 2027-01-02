@@ -64,9 +64,7 @@ class MapFragment : Fragment(R.layout.fragment_map) {
     private val pickingReportLocation: Boolean
         get() = arguments?.getBoolean("pickReportLocation") == true
 
-    // Full campus locations list: Landmarks, 14 Faculties, and 12 Residential Colleges (KK1-KK12).
     private val zones = listOf(
-        // Landmarks
         CampusZone(R.id.zoneMainGate, R.string.zone_maingate, LatLng(3.1187634, 101.6630247), ZoneCategory.LANDMARKS),
         CampusZone(R.id.zoneDtc, R.string.zone_dtc, LatLng(3.1218932, 101.6571664), ZoneCategory.LANDMARKS),
         CampusZone(View.generateViewId(), R.string.zone_chancellery, LatLng(3.1200, 101.6565), ZoneCategory.LANDMARKS),
@@ -79,7 +77,6 @@ class MapFragment : Fragment(R.layout.fragment_map) {
         CampusZone(View.generateViewId(), R.string.zone_pku, LatLng(3.1225, 101.6515), ZoneCategory.LANDMARKS),
         CampusZone(View.generateViewId(), R.string.zone_security, LatLng(3.1205, 101.6570), ZoneCategory.LANDMARKS),
 
-        // Faculties
         CampusZone(View.generateViewId(), R.string.zone_fass, LatLng(3.1207, 101.6548), ZoneCategory.FACULTIES),
         CampusZone(View.generateViewId(), R.string.zone_fbe, LatLng(3.1188, 101.6540), ZoneCategory.FACULTIES),
         CampusZone(View.generateViewId(), R.string.zone_fbu, LatLng(3.1197, 101.6544), ZoneCategory.FACULTIES),
@@ -95,7 +92,6 @@ class MapFragment : Fragment(R.layout.fragment_map) {
         CampusZone(View.generateViewId(), R.string.zone_science, LatLng(3.1235, 101.6542), ZoneCategory.FACULTIES),
         CampusZone(View.generateViewId(), R.string.zone_sports, LatLng(3.1278, 101.6534), ZoneCategory.FACULTIES),
 
-        // Residential Colleges (Kolej Kediaman)
         CampusZone(View.generateViewId(), R.string.zone_kk1, LatLng(3.1220, 101.6596), ZoneCategory.COLLEGES),
         CampusZone(View.generateViewId(), R.string.zone_kk2, LatLng(3.1228, 101.6606), ZoneCategory.COLLEGES),
         CampusZone(R.id.zoneKk3, R.string.zone_kk3, LatLng(3.1240182, 101.6506015), ZoneCategory.COLLEGES),
@@ -224,16 +220,18 @@ class MapFragment : Fragment(R.layout.fragment_map) {
         view.findViewById<Button>(R.id.mapUseReportLocation).apply {
             isVisible = pickingReportLocation
             setOnClickListener {
-                val result = Bundle().apply { putString("location", selectedLocation()) }
-                parentFragmentManager.setFragmentResult(ReportFragment.LOCATION_RESULT, result)
+                val locationResult = Bundle()
+                locationResult.putString("location", selectedLocation())
+                parentFragmentManager.setFragmentResult(ReportFragment.LOCATION_RESULT, locationResult)
                 findNavController().popBackStack()
             }
         }
         view.findViewById<View>(R.id.mapReportButton).apply {
             isVisible = !pickingReportLocation
             setOnClickListener {
-                val arguments = Bundle().apply { putString("initialLocation", selectedLocation()) }
-                findNavController().navigate(R.id.reportFragment, arguments)
+                val reportArguments = Bundle()
+                reportArguments.putString("initialLocation", selectedLocation())
+                findNavController().navigate(R.id.reportFragment, reportArguments)
             }
         }
         view.findViewById<View>(R.id.mapStationSource).setOnClickListener {

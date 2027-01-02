@@ -14,7 +14,6 @@ internal object ReportPhoto {
     private const val MAX_EDGE = 960
     private const val MAX_BYTES = 384 * 1024
 
-    /** Decode a bounded image and store a JPEG with the report, independent of the picker URI. */
     fun read(resolver: ContentResolver, uri: Uri): ByteArray {
         val bitmap = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             ImageDecoder.decodeBitmap(ImageDecoder.createSource(resolver, uri)) { decoder, info, _ ->

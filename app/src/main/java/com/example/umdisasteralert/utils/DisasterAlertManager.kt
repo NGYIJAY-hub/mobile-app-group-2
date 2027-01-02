@@ -82,7 +82,7 @@ object DisasterAlertManager {
         try {
             NotificationManagerCompat.from(context).notify(NOTIFICATION_ID, builder.build())
         } catch (_: SecurityException) {
-            // Permission denied or missing
+            return
         }
     }
 

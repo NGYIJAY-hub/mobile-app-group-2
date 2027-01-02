@@ -17,7 +17,6 @@ public class ChatbotService {
         return "Sorry, I can only answer about floods, recycling and routes for now.";
     }
 
-    // AI 免责说明（受访者建议）
     public String getAiDisclaimer() {
         return "This assistant is AI-generated. Flood alerts come from official data sources, "
                 + "not from the AI.";

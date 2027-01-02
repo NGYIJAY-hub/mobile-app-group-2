@@ -12,12 +12,10 @@ public class RouteSafetyChecker {
         this.floodService = floodService;
     }
 
-    // 假路线：以后可换成真实地图数据
     public List<String> getZonesOnRoute(String from, String to) {
         return Arrays.asList("Main Gate", "DTC", "Faculty of Law");
     }
 
-    // 返回路线中风险最高的等级
     public RiskLevel checkRoute(String from, String to) {
         RiskLevel worst = RiskLevel.LOW;
         for (String zone : getZonesOnRoute(from, to)) {
@@ -27,7 +25,6 @@ public class RouteSafetyChecker {
         return worst;
     }
 
-    // 找出高风险路段
     public List<String> getDangerousZones(String from, String to) {
         List<String> danger = new ArrayList<>();
         for (String zone : getZonesOnRoute(from, to)) {
@@ -37,7 +34,6 @@ public class RouteSafetyChecker {
         return danger;
     }
 
-    // 给出建议
     public String getAdvice(RiskLevel level) {
         switch (level) {
             case SEVERE: return "Avoid this route. Wait for the water to subside.";

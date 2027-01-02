@@ -2,7 +2,6 @@ package com.example.umdisasteralert.data.local;
 
 import androidx.annotation.NonNull;
 
-/** The list query projects only text and timestamps, so opening it does not read photo blobs. */
 public final class ReportSummary {
     @NonNull public final String id;
     @NonNull public final String category;

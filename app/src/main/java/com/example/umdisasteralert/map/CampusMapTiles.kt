@@ -27,7 +27,6 @@ object CampusMapTiles {
         initialized = true
     }
 
-    // Standard raster map. MapLibre and the HTTP cache fetch tiles only as users navigate.
     const val STYLE = """{
       "version": 8,
       "name": "Universiti Malaya - OpenStreetMap",

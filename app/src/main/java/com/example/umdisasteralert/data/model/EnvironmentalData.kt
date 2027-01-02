@@ -8,7 +8,6 @@ data class HourlyWeather(
     val weatherCode: Int?
 )
 
-/** Current and short-term model output for the requested campus location. */
 data class WeatherSnapshot(
     val validAtMillis: Long,
     val temperatureC: Double?,
@@ -34,7 +33,6 @@ data class WeatherNotice(
     val validToMillis: Long
 )
 
-/** The warning API contains national notices and can repeat the same advisory. */
 data class WeatherNotices(val notices: List<WeatherNotice>) {
     fun activeAt(nowMillis: Long): List<WeatherNotice> =
         notices.filter { nowMillis in it.validFromMillis..it.validToMillis }

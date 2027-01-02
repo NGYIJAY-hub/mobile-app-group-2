@@ -10,7 +10,6 @@ import java.util.List;
 
 @Dao
 public interface ReportDao {
-    // Retrying a save after recreation uses the same report ID.
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     long insert(ReportEntity report);
 
@@ -22,7 +21,6 @@ public interface ReportDao {
     @Query("SELECT * FROM reports WHERE id = :id")
     ReportEntity findReport(String id);
 
-    // A second decision from an older dialog cannot overwrite the first one.
     @Query("UPDATE reports SET status = :nextStatus, reviewedAt = :reviewedAt "
             + "WHERE id = :id AND status = :expectedStatus")
     int updateStatus(String id, String expectedStatus, String nextStatus, long reviewedAt);

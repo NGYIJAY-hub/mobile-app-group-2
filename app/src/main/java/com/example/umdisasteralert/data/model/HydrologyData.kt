@@ -1,6 +1,5 @@
 package com.example.umdisasteralert.data.model
 
-/** Selected nearby public JPS stations. Coordinates were verified against the live JPS map feed. */
 enum class MonitoringSite(
     val stationId: String,
     val shortName: String,

@@ -48,8 +48,6 @@ class NavigationTest {
     }
 
     private fun openModule(scenario: ActivityScenario<MainActivity>, destination: Int, heading: Int) {
-        // Invoke the navigation item's click listener on the main thread.
-        // This avoids relying on the emulator's synthetic touch-event timing.
         scenario.onActivity { activity ->
             assertTrue(activity.findViewById<View>(destination).performClick())
         }
