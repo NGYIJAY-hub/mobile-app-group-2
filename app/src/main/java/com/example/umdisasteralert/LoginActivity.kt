@@ -66,6 +66,10 @@ class LoginActivity : AppCompatActivity() {
 
     private fun setupListeners() {
 
+        findViewById<View>(R.id.createStudentAccount).setOnClickListener {
+            if (!isLoading) startActivity(Intent(this, RegistrationActivity::class.java))
+        }
+
         loginButton.setOnClickListener {
             performLogin()
         }
@@ -233,6 +237,7 @@ class LoginActivity : AppCompatActivity() {
 
         emailInput.isEnabled = !loading
         passwordInput.isEnabled = !loading
+        findViewById<View>(R.id.createStudentAccount).isEnabled = !loading
         loginButton.isEnabled = !loading
 
         loginProgress.visibility =

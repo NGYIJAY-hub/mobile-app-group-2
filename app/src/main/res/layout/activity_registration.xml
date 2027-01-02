@@ -1,0 +1,72 @@
+<ScrollView xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/page" android:fillViewport="true" android:fitsSystemWindows="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="24dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="AWASUM   /   STUDENT ACCESS" android:textStyle="bold"
+            android:textColor="@color/navy" android:letterSpacing="0.08" />
+        <TextView android:id="@+id/regTitle" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="14dp"
+            android:text="Create your account" android:textSize="26sp"
+            android:textStyle="bold" android:textColor="@color/navy" />
+        <TextView android:id="@+id/regHint" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="12dp" android:layout_marginBottom="12dp"
+            android:textColor="@color/muted"
+            android:text="Register using your UM SiswaMail address and create a separate AwasUM password. Email ownership is not verified." />
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/regEmailBox" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="10dp"
+            android:hint="SiswaMail address">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/regEmail" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:singleLine="true"
+                android:inputType="textEmailAddress" android:saveEnabled="false" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/regNameBox" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="10dp"
+            android:hint="Full name">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/regName" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:singleLine="true"
+                android:inputType="textPersonName" android:saveEnabled="false" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <Spinner android:id="@+id/regFaculty" android:layout_width="match_parent"
+            android:layout_height="56dp" android:entries="@array/student_faculties"
+            android:contentDescription="Faculty or centre" />
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/regPasswordBox"
+            app:endIconMode="password_toggle" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="10dp"
+            android:hint="AwasUM password (10+ characters)">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/regPassword" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:singleLine="true"
+                android:inputType="textPassword" android:saveEnabled="false" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/regConfirmBox"
+            app:endIconMode="password_toggle" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="10dp"
+            android:hint="Confirm password">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/regConfirm" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:singleLine="true"
+                android:inputType="textPassword" android:saveEnabled="false" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <TextView android:id="@+id/regStatus" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:accessibilityLiveRegion="polite"
+            android:layout_marginTop="12dp" android:textColor="@color/navy" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/regSubmit" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:minHeight="50dp"
+            style="@style/Widget.AwasUM.PrimaryButton"
+            android:textAllCaps="false" android:text="Create account" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/regBack" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:minHeight="50dp"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:textAllCaps="false" android:text="Back to sign in" />
+    </LinearLayout>
+</ScrollView>
